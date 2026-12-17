@@ -3,280 +3,245 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101827">
+<meta name="theme-color" content="#071b16">
 <title>StoryVerse Easy Download</title>
 
 <style>
 :root{
- --bg:#0b1220;
- --card:#172235;
- --card2:#202e43;
- --primary:#7657ff;
- --green:#20d47b;
- --white:#fff;
- --muted:#aab6c8;
- --red:#ff5b65;
+  --bg:#071b16;
+  --card:#102820;
+  --card2:#16372c;
+  --green:#20d47b;
+  --purple:#8066ff;
+  --white:#ffffff;
+  --muted:#a8b9b0;
+  --red:#ff5d69;
+  --border:#28503f;
 }
 
 *{
- box-sizing:border-box;
- margin:0;
- padding:0;
- font-family:Arial,sans-serif;
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
 }
 
 body{
- background:var(--bg);
- color:var(--white);
- padding-bottom:85px;
+  background:var(--bg);
+  color:var(--white);
+  font-family:Arial,sans-serif;
+  padding-bottom:85px;
 }
 
 header{
- background:#111c2e;
- padding:15px;
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:10px;
- position:sticky;
- top:0;
- z-index:10;
- box-shadow:0 3px 15px #0005;
+  background:#0b2119;
+  padding:15px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:100;
 }
 
 .logo{
- font-size:20px;
- font-weight:bold;
- color:var(--green);
-}
-
-.header-right{
- display:flex;
- align-items:center;
- gap:8px;
+  font-size:19px;
+  font-weight:bold;
+  color:var(--green);
 }
 
 button{
- border:0;
- border-radius:9px;
- padding:11px 15px;
- font-weight:bold;
- cursor:pointer;
+  border:none;
+  border-radius:9px;
+  padding:11px 15px;
+  cursor:pointer;
+  font-weight:bold;
 }
 
 .primary{
- background:var(--primary);
- color:white;
-}
-
-.green{
- background:var(--green);
- color:#06150d;
-}
-
-.danger{
- background:var(--red);
- color:white;
+  background:var(--green);
+  color:#062016;
 }
 
 .secondary{
- background:var(--card2);
- color:white;
+  background:var(--purple);
+  color:white;
 }
 
-input,textarea,select{
- width:100%;
- padding:13px;
- border-radius:9px;
- border:1px solid #34445c;
- background:#101c2d;
- color:white;
- margin:7px 0 13px;
- outline:none;
+.danger{
+  background:var(--red);
+  color:white;
 }
 
-input[type="checkbox"]{
- width:auto;
-}
-
-textarea{
- min-height:100px;
- resize:vertical;
+.login-btn{
+  background:var(--green);
+  color:#062016;
+  padding:10px 13px;
 }
 
 .container{
- width:100%;
- max-width:1100px;
- margin:auto;
- padding:15px;
+  max-width:1100px;
+  margin:auto;
+  padding:15px;
 }
 
 .section{
- display:none;
+  display:none;
 }
 
 .section.active{
- display:block;
-}
-
-h2{
- margin:15px 0;
- font-size:21px;
-}
-
-h3{
- margin-bottom:8px;
-}
-
-p{
- color:var(--muted);
- line-height:1.5;
-}
-
-.small{
- font-size:12px;
- color:var(--muted);
+  display:block;
 }
 
 .hero{
- background:linear-gradient(135deg,#38268e,#116c59);
- padding:25px;
- border-radius:16px;
- margin:15px 0;
+  background:linear-gradient(135deg,#123d2c,#30215f);
+  padding:30px 20px;
+  border-radius:16px;
+  margin:15px 0;
 }
 
 .hero h1{
- font-size:26px;
- margin-bottom:10px;
+  font-size:27px;
+  margin-bottom:12px;
+}
+
+.hero p{
+  color:#d0dfd7;
+  line-height:1.6;
+  margin-bottom:15px;
 }
 
 .grid{
- display:grid;
- grid-template-columns:repeat(auto-fill,minmax(145px,1fr));
- gap:13px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+  gap:13px;
 }
 
 .card{
- background:var(--card);
- padding:12px;
- border-radius:13px;
- overflow:hidden;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:14px;
+  margin-bottom:13px;
 }
 
-.media-card img{
- width:100%;
- height:190px;
- object-fit:cover;
- border-radius:9px;
- background:#263449;
+.card h3{
+  margin-bottom:8px;
 }
 
-.media-card h3{
- font-size:14px;
- margin:9px 0 5px;
+.card p{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.5;
+  margin-bottom:8px;
 }
 
-.media-card p{
- font-size:12px;
+.card img{
+  width:100%;
+  border-radius:9px;
+  object-fit:cover;
+  margin-bottom:9px;
+  max-height:220px;
 }
 
-.media-card button{
- width:100%;
- margin-top:7px;
- font-size:12px;
+input,select,textarea{
+  width:100%;
+  padding:13px;
+  margin:7px 0 13px;
+  border-radius:8px;
+  border:1px solid var(--border);
+  background:#081b14;
+  color:white;
+  outline:none;
 }
 
-audio{
- width:100%;
- margin-top:8px;
+textarea{
+  min-height:90px;
+  resize:vertical;
 }
 
-.nav{
- position:fixed;
- bottom:0;
- left:0;
- width:100%;
- background:#111c2e;
- display:flex;
- justify-content:flex-start;
- overflow-x:auto;
- padding:9px 3px;
- z-index:20;
- border-top:1px solid #34445c;
+label{
+  font-size:13px;
+  color:var(--muted);
 }
 
-.nav button{
- background:transparent;
- color:#b9c5d8;
- padding:8px 10px;
- font-size:11px;
- min-width:68px;
+h2{
+  margin:15px 0;
+  color:var(--green);
 }
 
-.nav button.active{
- color:var(--green);
+h3{
+  color:#fff;
 }
 
-.form-box{
- background:var(--card);
- padding:17px;
- border-radius:13px;
- margin:15px 0;
+a{
+  color:var(--green);
+}
+
+.small{
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.5;
 }
 
 .status{
- padding:5px 9px;
- border-radius:20px;
- display:inline-block;
- background:#34445c;
- font-size:11px;
- margin-top:7px;
+  display:inline-block;
+  padding:5px 9px;
+  background:#263c32;
+  border-radius:20px;
+  font-size:11px;
+  margin:5px 0;
 }
 
-.post{
- background:var(--card);
- padding:15px;
- border-radius:12px;
- margin:12px 0;
+.preview{
+  width:100%;
+  max-width:100%;
+  margin:10px 0;
 }
 
-.post img,.post video{
- width:100%;
- max-height:350px;
- object-fit:contain;
- margin-top:10px;
- border-radius:9px;
+.nav{
+  position:fixed;
+  bottom:0;
+  left:0;
+  width:100%;
+  background:#0b2119;
+  border-top:1px solid var(--border);
+  display:flex;
+  justify-content:space-around;
+  padding:9px 3px;
+  z-index:200;
+}
+
+.nav button{
+  background:transparent;
+  color:#b8c9bf;
+  padding:7px 5px;
+  font-size:11px;
+}
+
+.nav button.active{
+  color:var(--green);
 }
 
 .hidden{
- display:none!important;
-}
-
-.empty{
- text-align:center;
- padding:25px;
- color:var(--muted);
-}
-
-.notice{
- background:#263b35;
- border-left:4px solid var(--green);
- padding:12px;
- border-radius:8px;
- margin:12px 0;
- font-size:13px;
+  display:none!important;
 }
 
 hr{
- border:0;
- border-top:1px solid #34445c;
- margin:15px 0;
+  border:0;
+  border-top:1px solid var(--border);
+  margin:15px 0;
+}
+
+.center{
+  text-align:center;
 }
 
 @media(min-width:700px){
- .grid{
-  grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
- }
+  .hero h1{font-size:36px}
+  .container{padding:25px}
 }
 </style>
 </head>
@@ -284,23 +249,19 @@ hr{
 <body>
 
 <header>
+  <div class="logo">StoryVerse</div>
 
- <div class="logo">StoryVerse</div>
+  <div id="loggedOutHeader">
+    <button class="login-btn" onclick="showSection('account')">
+      Login / Create Account
+    </button>
+  </div>
 
- <div class="header-right">
-
-  <span id="accountStatus" class="small">
-   Not logged in
-  </span>
-
-  <button id="authButton"
-   class="green"
-   onclick="openAccount()">
-   Login / Register
-  </button>
-
- </div>
-
+  <div id="loggedInHeader" class="hidden">
+    <button class="secondary" onclick="showSection('account')">
+      My Account
+    </button>
+  </div>
 </header>
 
 <div class="container">
@@ -308,90 +269,89 @@ hr{
 <!-- HOME -->
 <section id="home" class="section active">
 
- <div class="hero">
+  <div class="hero">
+    <h1>Welcome to StoryVerse</h1>
 
-  <h1>Welcome to StoryVerse</h1>
+    <p>
+      Discover movies, explore music, connect with people,
+      share your content and promote your business.
+    </p>
 
-  <p>
-   Discover movies, music, entertainment and connect with people.
-  </p>
+    <button class="primary" onclick="showSection('movies')">
+      Explore Movies
+    </button>
 
-  <br>
+    <button class="secondary" onclick="showSection('music')">
+      Explore Music
+    </button>
 
-  <button class="green"
-   onclick="showSection('movies')">
-   Explore Movies
-  </button>
+    <div id="homeLogin">
+      <br>
+      <button class="primary" onclick="showSection('account')">
+        Login or Create Account
+      </button>
+    </div>
+  </div>
 
-  <button class="secondary"
-   onclick="showSection('music')">
-   Explore Music
-  </button>
+  <h2>Explore StoryVerse</h2>
 
-  <br><br>
+  <div class="grid">
 
-  <button class="primary"
-   onclick="openAccount()">
-   Join StoryVerse
-  </button>
+    <div class="card" onclick="showSection('movies')">
+      <h3>🎬 Movies</h3>
+      <p>Discover movie listings.</p>
+    </div>
 
- </div>
+    <div class="card" onclick="showSection('music')">
+      <h3>🎵 Music</h3>
+      <p>Discover songs and previews.</p>
+    </div>
 
- <div class="notice">
-  Discover entertainment, share your posts and promote your business on StoryVerse.
- </div>
+    <div class="card" onclick="showSection('community')">
+      <h3>🌍 Community</h3>
+      <p>Share your posts.</p>
+    </div>
 
- <h2>Featured Movies</h2>
+    <div class="card" onclick="showSection('upload')">
+      <h3>📤 Submit Content</h3>
+      <p>Submit content for approval.</p>
+    </div>
 
- <div id="homeMovies" class="grid">
-  <div class="empty">Loading movies...</div>
- </div>
+    <div class="card" onclick="showSection('advertise')">
+      <h3>📢 Advertise</h3>
+      <p>Promote your business.</p>
+    </div>
 
- <h2>Featured Music</h2>
+    <div class="card" onclick="showSection('payment')">
+      <h3>💳 Payments</h3>
+      <p>Make payments and upload proof.</p>
+    </div>
 
- <div id="homeMusic" class="grid">
-  <div class="empty">Loading music...</div>
- </div>
-
- <h2>Community</h2>
-
- <button class="primary"
-  onclick="showSection('community')">
-  Visit Community
- </button>
-
+  </div>
 </section>
 
 
 <!-- MOVIES -->
 <section id="movies" class="section">
 
- <h2>🎬 Discover Movies</h2>
+  <h2>🎬 Discover Movies</h2>
 
- <p>Search movies automatically without entering an API key.</p>
+  <input id="movieSearch"
+    placeholder="Search movies..."
+    onkeydown="if(event.key==='Enter')searchMovies()">
 
- <input id="movieSearch"
-  placeholder="Search movie title..."
-  onkeydown="if(event.key==='Enter')searchMovies()">
+  <button class="primary" onclick="searchMovies()">Search Movies</button>
 
- <button class="primary" onclick="searchMovies()">
-  Search Movies
- </button>
+  <div id="movieResults" class="grid"></div>
 
- <button class="secondary" onclick="loadMovies()">
-  Discover Movies
- </button>
+  <h2>Popular Movie Categories</h2>
 
- <div id="movieResults" class="grid"
-  style="margin-top:15px">
-
-  <div class="empty">Loading movies...</div>
-
- </div>
-
- <p class="small" style="margin-top:15px">
-  Movie information, previews where available, and store links are supplied by Apple's public search catalogue.
- </p>
+  <div class="grid">
+    <button class="secondary" onclick="movieCategory('Action')">Action</button>
+    <button class="secondary" onclick="movieCategory('Comedy')">Comedy</button>
+    <button class="secondary" onclick="movieCategory('Nollywood')">Nollywood</button>
+    <button class="secondary" onclick="movieCategory('Drama')">Drama</button>
+  </div>
 
 </section>
 
@@ -399,32 +359,23 @@ hr{
 <!-- MUSIC -->
 <section id="music" class="section">
 
- <h2>🎵 Discover Music</h2>
+  <h2>🎵 Discover Music</h2>
 
- <p>Find songs, artists, album covers and available previews.</p>
+  <input id="musicSearch"
+    placeholder="Search songs or artists..."
+    onkeydown="if(event.key==='Enter')searchMusic()">
 
- <input id="musicSearch"
-  placeholder="Search song or artist..."
-  onkeydown="if(event.key==='Enter')searchMusic()">
+  <button class="primary" onclick="searchMusic()">Search Music</button>
 
- <button class="primary" onclick="searchMusic()">
-  Search Music
- </button>
+  <div id="musicResults" class="grid"></div>
 
- <button class="secondary" onclick="loadMusic()">
-  Discover Music
- </button>
+  <h2>Music Categories</h2>
 
- <div id="musicResults" class="grid"
-  style="margin-top:15px">
-
-  <div class="empty">Loading music...</div>
-
- </div>
-
- <p class="small" style="margin-top:15px">
-  Music previews and artwork promote their corresponding Apple Music listings.
- </p>
+  <div class="grid">
+    <button class="secondary" onclick="musicCategory('Afrobeats')">Afrobeats</button>
+    <button class="secondary" onclick="musicCategory('Nigerian Gospel')">Gospel</button>
+    <button class="secondary" onclick="musicCategory('Nigerian Music')">Nigerian Music</button>
+  </div>
 
 </section>
 
@@ -432,230 +383,145 @@ hr{
 <!-- COMMUNITY -->
 <section id="community" class="section">
 
- <h2>🌍 Community Posts</h2>
+  <h2>🌍 Community</h2>
 
- <div id="postLoginNotice" class="notice">
-  Login or create an account to publish a community post.
-  <br><br>
+  <div class="card">
+    <h3>Create a Post</h3>
 
-  <button class="green" onclick="openAccount()">
-   Login / Create Account
-  </button>
- </div>
+    <textarea id="postText"
+      placeholder="What would you like to share?"></textarea>
 
- <div id="postForm" class="form-box hidden">
+    <label>Optional image or video</label>
+    <input type="file" id="postFile"
+      accept="image/*,video/*">
 
-  <h3>Create a Post</h3>
+    <button class="primary" onclick="createPost()">
+      Publish Post
+    </button>
+  </div>
 
-  <textarea id="postText"
-   placeholder="What's on your mind?"></textarea>
+  <h2>Community Posts</h2>
 
-  <label>Attach image or video (optional)</label>
-
-  <input type="file"
-   id="postFile"
-   accept="image/*,video/*">
-
-  <button class="green" onclick="createPost()">
-   Publish Post
-  </button>
-
- </div>
-
- <div id="postsList">
-  <div class="empty">Loading posts...</div>
- </div>
+  <div id="postsList"></div>
 
 </section>
 
 
-<!-- UPLOAD -->
+<!-- CONTENT SUBMISSION -->
 <section id="upload" class="section">
 
- <h2>📤 Submit Your Content</h2>
+  <h2>📤 Submit Your Content</h2>
 
- <p>
-  Submit movies or music that you own or have permission to distribute.
- </p>
+  <div class="card">
 
- <div id="uploadLoginNotice" class="notice">
+    <p>
+      Submit content that you own or have permission to distribute.
+      Submissions are reviewed before approval.
+    </p>
 
-  Login to submit your movie or music.
+    <label>Content Type</label>
+    <select id="contentType">
+      <option value="Movie">Movie</option>
+      <option value="Music">Music</option>
+    </select>
 
-  <br><br>
+    <label>Title</label>
+    <input id="contentTitle" placeholder="Content title">
 
-  <button class="green" onclick="openAccount()">
-   Login / Register
-  </button>
+    <label>Artist / Owner</label>
+    <input id="contentOwner" placeholder="Artist or owner name">
 
- </div>
+    <label>Description</label>
+    <textarea id="contentDescription"></textarea>
 
- <div class="form-box">
+    <label>Audio or video file</label>
+    <input type="file" id="contentFile"
+      accept="audio/*,video/*">
 
-  <h3>Content Submission</h3>
+    <label>Cover image (optional)</label>
+    <input type="file" id="contentCover"
+      accept="image/*">
 
-  <label>Content Type</label>
+    <label>
+      <input type="checkbox" id="ownershipConfirm"
+        style="width:auto">
+      I own this content or have permission to submit it.
+    </label>
 
-  <select id="contentType">
-   <option value="Movie">Movie</option>
-   <option value="Music">Music</option>
-  </select>
+    <br><br>
 
-  <label>Title</label>
+    <button class="primary" onclick="submitContent()">
+      Submit for Approval
+    </button>
 
-  <input id="contentTitle"
-   placeholder="Enter movie or song title">
-
-  <label>Artist / Owner</label>
-
-  <input id="contentArtist"
-   placeholder="Artist or content owner">
-
-  <label>Description</label>
-
-  <textarea id="contentDescription"
-   placeholder="Describe your content"></textarea>
-
-  <label>Upload file</label>
-
-  <input type="file"
-   id="contentFile"
-   accept="video/*,audio/*">
-
-  <label>Poster / Cover Image (optional)</label>
-
-  <input type="file"
-   id="contentCover"
-   accept="image/*">
-
-  <label>
-   <input type="checkbox" id="rightsConfirm">
-   I own this content or have permission to distribute it.
-  </label>
-
-  <br><br>
-
-  <button class="green" onclick="submitContent()">
-   Submit for Approval
-  </button>
-
- </div>
-
- <div class="notice">
-  Your submission will remain pending until an administrator reviews it.
- </div>
+  </div>
 
 </section>
 
 
-<!-- ADVERTISING -->
+<!-- ADVERTISE -->
 <section id="advertise" class="section">
 
- <h2>📢 Advertise on StoryVerse</h2>
+  <h2>📢 Advertise With StoryVerse</h2>
 
- <p>
-  Promote your business, product, service or website to StoryVerse visitors.
- </p>
+  <p class="small">
+    Choose your advertisement duration and submit your request.
+    Your advertisement will only be activated after payment verification.
+  </p>
 
- <div class="form-box">
+  <div class="grid">
 
-  <h3>Advertisement Packages</h3>
+    <div class="card">
+      <h3>1 Day</h3>
+      <h2>₦1,000</h2>
+      <button class="primary" onclick="selectAd(1,1000)">Select</button>
+    </div>
 
-  <div class="card">
-   <p>1 Day Advertisement</p>
-   <h3>₦1,000</h3>
+    <div class="card">
+      <h3>3 Days</h3>
+      <h2>₦2,000</h2>
+      <button class="primary" onclick="selectAd(3,2000)">Select</button>
+    </div>
+
+    <div class="card">
+      <h3>7 Days</h3>
+      <h2>₦5,000</h2>
+      <button class="primary" onclick="selectAd(7,5000)">Select</button>
+    </div>
+
+    <div class="card">
+      <h3>14 Days</h3>
+      <h2>₦8,000</h2>
+      <button class="primary" onclick="selectAd(14,8000)">Select</button>
+    </div>
+
+    <div class="card">
+      <h3>30 Days</h3>
+      <h2>₦15,000</h2>
+      <button class="primary" onclick="selectAd(30,15000)">Select</button>
+    </div>
+
   </div>
 
-  <br>
+  <div id="adForm" class="card hidden">
 
-  <div class="card">
-   <p>3 Days Advertisement</p>
-   <h3>₦2,000</h3>
+    <h3>Advertisement Details</h3>
+
+    <p id="selectedAdText"></p>
+
+    <input id="adTitle" placeholder="Advertisement title">
+
+    <textarea id="adDescription"
+      placeholder="Advertisement description"></textarea>
+
+    <input id="adLink"
+      placeholder="Website link (https://...)">
+
+    <button class="primary" onclick="submitAd()">
+      Continue to Payment
+    </button>
+
   </div>
-
-  <br>
-
-  <div class="card">
-   <p>7 Days Advertisement</p>
-   <h3>₦5,000</h3>
-  </div>
-
-  <br>
-
-  <div class="card">
-   <p>14 Days Advertisement</p>
-   <h3>₦8,000</h3>
-  </div>
-
-  <br>
-
-  <div class="card">
-   <p>30 Days Advertisement</p>
-   <h3>₦15,000</h3>
-  </div>
-
- </div>
-
- <div class="form-box">
-
-  <h3>Submit Advertisement</h3>
-
-  <div id="adLoginNotice" class="notice">
-   Login to advertise on StoryVerse.
-
-   <br><br>
-
-   <button class="green" onclick="openAccount()">
-    Login / Register
-   </button>
-  </div>
-
-  <label>Business / Advertisement Name</label>
-
-  <input id="adName"
-   placeholder="Enter business name">
-
-  <label>Advertisement Description</label>
-
-  <textarea id="adDescription"
-   placeholder="Describe your advertisement"></textarea>
-
-  <label>Website or WhatsApp Link</label>
-
-  <input id="adLink"
-   placeholder="https://...">
-
-  <label>Choose Package</label>
-
-  <select id="adPackage">
-
-   <option value="1 Day - ₦1,000" data-amount="1000">
-    1 Day - ₦1,000
-   </option>
-
-   <option value="3 Days - ₦2,000" data-amount="2000">
-    3 Days - ₦2,000
-   </option>
-
-   <option value="7 Days - ₦5,000" data-amount="5000">
-    7 Days - ₦5,000
-   </option>
-
-   <option value="14 Days - ₦8,000" data-amount="8000">
-    14 Days - ₦8,000
-   </option>
-
-   <option value="30 Days - ₦15,000" data-amount="15000">
-    30 Days - ₦15,000
-   </option>
-
-  </select>
-
-  <button class="green" onclick="submitAd()">
-   Continue to Payment
-  </button>
-
- </div>
 
 </section>
 
@@ -663,81 +529,68 @@ hr{
 <!-- PAYMENT -->
 <section id="payment" class="section">
 
- <h2>💳 Payments</h2>
+  <h2>💳 Payment</h2>
 
- <div class="form-box">
+  <div class="card">
 
-  <h3>OPay Payment Details</h3>
+    <h3>OPay Payment Details</h3>
 
-  <div class="notice">
-   Make your payment to the account below.
+    <p>Bank: OPay</p>
+
+    <p>Account Number:</p>
+
+    <h2 id="accountNumber">6587578800</h2>
+
+    <button class="secondary" onclick="copyAccount()">
+      Copy Account Number
+    </button>
+
+    <p class="small">
+      Before sending money, verify the beneficiary name displayed
+      by OPay. Do not transfer if the beneficiary details are incorrect.
+    </p>
+
   </div>
 
-  <p>Bank: OPay</p>
+  <div class="card">
 
-  <h2 style="color:var(--green)">
-   6587578800
-  </h2>
+    <h3>Submit Payment Proof</h3>
 
-  <button class="secondary" onclick="copyAccount()">
-   Copy Account Number
-  </button>
+    <label>Payment Service</label>
 
-  <p class="small">
-   Verify the beneficiary name displayed by OPay before sending money.
-  </p>
+    <select id="paymentService">
+      <option value="Advertisement">Advertisement</option>
+      <option value="Sponsored Post">Sponsored Post</option>
+      <option value="Featured Music">Featured Music</option>
+      <option value="Featured Movie">Featured Movie</option>
+      <option value="Premium Membership">Premium Membership</option>
+    </select>
 
- </div>
+    <label>Amount (₦)</label>
+    <input type="number" id="paymentAmount"
+      placeholder="Enter amount">
 
- <div class="form-box">
+    <label>Transaction Reference</label>
+    <input id="transactionReference"
+      placeholder="Enter transaction reference">
 
-  <h3>Submit Payment Proof</h3>
+    <label>Payment Screenshot</label>
+    <input type="file" id="paymentScreenshot"
+      accept="image/*">
 
-  <label>Payment For</label>
+    <button class="primary" onclick="submitPayment()">
+      Submit Payment Proof
+    </button>
 
-  <select id="paymentService">
+    <p class="small">
+      Payment requests remain pending until an administrator
+      verifies the transaction.
+    </p>
 
-   <option value="Advertisement">Advertisement</option>
+  </div>
 
-   <option value="Sponsored Post">Sponsored Post</option>
-
-   <option value="Featured Music">Featured Music</option>
-
-   <option value="Featured Movie">Featured Movie</option>
-
-   <option value="Premium Membership">Premium Membership</option>
-
-  </select>
-
-  <label>Amount Paid (₦)</label>
-
-  <input id="paymentAmount"
-   type="number"
-   min="1"
-   placeholder="Enter amount paid">
-
-  <label>Transaction Reference</label>
-
-  <input id="paymentReference"
-   placeholder="Enter transaction reference">
-
-  <label>Upload Payment Screenshot</label>
-
-  <input type="file"
-   id="paymentFile"
-   accept="image/*">
-
-  <button class="green" onclick="submitPayment()">
-   Submit Payment Proof
-  </button>
-
- </div>
-
- <h3>My Payment Records</h3>
-
- <div id="paymentHistory">
-  <p class="empty">Login to view your payment records.</p>
- </div>
+  <h2>My Payment History</h2>
+  <div id="paymentHistory"></div>
 
 </section>
 
@@ -745,66 +598,73 @@ hr{
 <!-- ACCOUNT -->
 <section id="account" class="section">
 
- <h2>👤 My Account</h2>
+  <h2>👤 My Account</h2>
 
- <div id="authForms">
+  <div id="loggedOutAccount">
 
-  <div class="form-box">
+    <div class="card">
 
-   <h3>Create Account</h3>
+      <h3>Create Account</h3>
 
-   <input id="registerName"
-    placeholder="Your full name">
+      <input id="registerName"
+        placeholder="Full name">
 
-   <input id="registerEmail"
-    type="email"
-    placeholder="Email address">
+      <input id="registerEmail"
+        type="email"
+        placeholder="Email address">
 
-   <input id="registerPassword"
-    type="password"
-    placeholder="Create password">
+      <input id="registerPassword"
+        type="password"
+        placeholder="Password (at least 6 characters)">
 
-   <button class="green" onclick="registerUser()">
-    Create Account
-   </button>
+      <button class="primary" onclick="registerUser()">
+        Create Account
+      </button>
+
+    </div>
+
+    <div class="card">
+
+      <h3>Login</h3>
+
+      <input id="loginEmail"
+        type="email"
+        placeholder="Email address">
+
+      <input id="loginPassword"
+        type="password"
+        placeholder="Password">
+
+      <button class="secondary" onclick="loginUser()">
+        Login
+      </button>
+
+    </div>
 
   </div>
 
-  <div class="form-box">
+  <div id="loggedInAccount" class="hidden">
 
-   <h3>Already Have an Account?</h3>
+    <div class="card">
 
-   <input id="loginEmail"
-    type="email"
-    placeholder="Email address">
+      <h3>Welcome!</h3>
 
-   <input id="loginPassword"
-    type="password"
-    placeholder="Password">
+      <p id="accountName"></p>
+      <p id="accountEmail"></p>
 
-   <button class="primary" onclick="loginUser()">
-    Login
-   </button>
+      <span class="status">Account Active</span>
+
+      <hr>
+
+      <button class="danger" onclick="logoutUser()">
+        Logout
+      </button>
+
+    </div>
 
   </div>
 
- </div>
-
- <div id="loggedAccount" class="form-box hidden">
-
-  <h3>Account Details</h3>
-
-  <p id="userName"></p>
-
-  <p id="userEmail"></p>
-
-  <br>
-
-  <button class="danger" onclick="logoutUser()">
-   Logout
-  </button>
-
- </div>
+  <p id="authMessage" class="small"></p>
 
 </section>
 
@@ -814,38 +674,15 @@ hr{
 <!-- BOTTOM NAVIGATION -->
 <nav class="nav">
 
- <button class="active"
-  onclick="showSection('home',this)">
-  🏠<br>Home
- </button>
+  <button class="active" onclick="showSection('home',this)">🏠<br>Home</button>
 
- <button onclick="showSection('movies',this)">
-  🎬<br>Movies
- </button>
+  <button onclick="showSection('movies',this)">🎬<br>Movies</button>
 
- <button onclick="showSection('music',this)">
-  🎵<br>Music
- </button>
+  <button onclick="showSection('music',this)">🎵<br>Music</button>
 
- <button onclick="showSection('community',this)">
-  🌍<br>Community
- </button>
+  <button onclick="showSection('community',this)">🌍<br>Community</button>
 
- <button onclick="showSection('upload',this)">
-  📤<br>Upload
- </button>
-
- <button onclick="showSection('advertise',this)">
-  📢<br>Advertise
- </button>
-
- <button onclick="showSection('payment',this)">
-  💳<br>Payment
- </button>
-
- <button onclick="showSection('account',this)">
-  👤<br>Account
- </button>
+  <button onclick="showSection('account',this)">👤<br>Account</button>
 
 </nav>
 
@@ -856,1195 +693,854 @@ import { initializeApp }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
- getAuth,
- createUserWithEmailAndPassword,
- signInWithEmailAndPassword,
- signOut,
- onAuthStateChanged
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged,
+  updateProfile
 }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 import {
- getFirestore,
- collection,
- addDoc,
- getDocs,
- query,
- orderBy,
- where,
- doc,
- setDoc,
- serverTimestamp
+  getFirestore,
+  collection,
+  addDoc,
+  getDocs,
+  query,
+  orderBy,
+  where,
+  doc,
+  setDoc,
+  getDoc,
+  serverTimestamp
 }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 import {
- getStorage,
- ref,
- uploadBytes,
- getDownloadURL
+  getStorage,
+  ref,
+  uploadBytes,
+  getDownloadURL
 }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
 
 
-/* FIREBASE CONFIG */
+// YOUR UPDATED FIREBASE CONFIGURATION
 
 const firebaseConfig = {
- apiKey: "AIzaSyCDvThkZnCJdZCFWLG2i86S7L-61Wo0fU",
- authDomain: "storyverse-easy-download.firebaseapp.com",
- projectId: "storyverse-easy-download",
- storageBucket: "storyverse-easy-download.firebasestorage.app",
- messagingSenderId: "24987930547",
- appId: "1:24987930547:web:9f3e65df30f333f06b45c6",
- measurementId: "G-8DL6LTEECL"
+  apiKey: "AIzaSyCDvThkZnCJdZCFWLGi2t86S7L-61Wo0fU",
+  authDomain: "storyverse-easy-download.firebaseapp.com",
+  databaseURL: "https://storyverse-easy-download-default-rtdb.firebaseio.com",
+  projectId: "storyverse-easy-download",
+  storageBucket: "storyverse-easy-download.firebasestorage.app",
+  messagingSenderId: "24987930547",
+  appId: "1:24987930547:web:ca6128bfc461fc9f6b45c6",
+  measurementId: "G-NVVYJH65JX"
 };
 
 const app = initializeApp(firebaseConfig);
 
 const auth = getAuth(app);
-
 const db = getFirestore(app);
-
 const storage = getStorage(app);
 
 let currentUser = null;
+let selectedAd = null;
 
-let pendingAdId = null;
 
+// HTML SAFETY
 
-/* GENERAL FUNCTIONS */
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
+}
 
-window.showSection = function(id,button){
-
- document.querySelectorAll(".section").forEach(s=>{
-  s.classList.remove("active");
- });
-
- document.getElementById(id).classList.add("active");
-
- document.querySelectorAll(".nav button").forEach(b=>{
-  b.classList.remove("active");
- });
-
- const navButton = button ||
-  [...document.querySelectorAll(".nav button")]
-  .find(b=>b.getAttribute("onclick")?.includes("'"+id+"'"));
-
- if(navButton) navButton.classList.add("active");
-
- window.scrollTo(0,0);
-
- if(id==="payment") loadPaymentHistory();
-
- if(id==="community") loadPosts();
-
-};
-
-window.openAccount = function(){
-
- showSection("account");
-
- if(currentUser){
-
-  document.getElementById("loggedAccount").scrollIntoView({
-   behavior:"smooth"
-  });
-
- }else{
-
-  document.getElementById("authForms").scrollIntoView({
-   behavior:"smooth"
-  });
-
- }
-
-};
-
-function escapeHTML(value=""){
-
- return String(value).replace(/[&<>"']/g,function(char){
-
-  return {
-   "&":"&amp;",
-   "<":"&lt;",
-   ">":"&gt;",
-   '"':"&quot;",
-   "'":"&#039;"
-  }[char];
-
- });
-
+function safeURL(value){
+  try{
+    const url = new URL(value);
+    if(url.protocol === "https:" || url.protocol === "http:"){
+      return url.href;
+    }
+  }catch(e){}
+  return "";
 }
 
 function message(text){
-
- alert(text);
-
+  alert(text);
 }
 
 function requireLogin(){
-
- if(!currentUser){
-
-  message("Please create an account or login first.");
-
-  openAccount();
-
-  return false;
-
- }
-
- return true;
-
+  if(!currentUser){
+    message("Please login or create an account first.");
+    showSection("account");
+    return false;
+  }
+  return true;
 }
 
-async function uploadFile(file,path){
+function checkFile(file, maxSize, allowed){
+  if(!file) return true;
 
- if(!file) return "";
+  if(file.size > maxSize){
+    message("File is too large.");
+    return false;
+  }
 
- if(file.size > 100 * 1024 * 1024){
+  if(!allowed.some(type => file.type.startsWith(type))){
+    message("This file type is not allowed.");
+    return false;
+  }
 
-  throw new Error("File is too large. Maximum allowed size is 100MB.");
+  return true;
+}
 
- }
+async function uploadFile(file,path,maxSize,allowed){
+  if(!checkFile(file,maxSize,allowed)){
+    throw new Error("Invalid file.");
+  }
 
- const fileRef = ref(storage,path);
+  const fileRef = ref(storage,path);
+  await uploadBytes(fileRef,file,{
+    contentType:file.type
+  });
 
- await uploadBytes(fileRef,file);
-
- return await getDownloadURL(fileRef);
-
+  return await getDownloadURL(fileRef);
 }
 
 
-/* AUTHENTICATION */
+// NAVIGATION
+
+window.showSection = function(id,button){
+
+  document.querySelectorAll(".section")
+    .forEach(section => section.classList.remove("active"));
+
+  const target = document.getElementById(id);
+
+  if(target){
+    target.classList.add("active");
+  }
+
+  document.querySelectorAll(".nav button")
+    .forEach(btn => btn.classList.remove("active"));
+
+  if(button){
+    button.classList.add("active");
+  }
+
+  window.scrollTo({top:0,behavior:"smooth"});
+
+  if(id === "community") loadPosts();
+  if(id === "payment") loadPaymentHistory();
+};
+
+
+// ACCOUNT REGISTRATION
 
 window.registerUser = async function(){
 
- const name = document.getElementById("registerName").value.trim();
+  const name = document.getElementById("registerName").value.trim();
+  const email = document.getElementById("registerEmail").value.trim();
+  const password = document.getElementById("registerPassword").value;
 
- const email = document.getElementById("registerEmail").value.trim();
+  if(!name || !email || !password){
+    return message("Please complete all registration fields.");
+  }
 
- const password = document.getElementById("registerPassword").value;
-
- if(!name || !email || !password){
-
-  return message("Please complete all registration fields.");
-
- }
-
- if(password.length < 6){
-
-  return message("Password must contain at least 6 characters.");
-
- }
-
- try{
-
-  const result = await createUserWithEmailAndPassword(
-   auth,email,password
-  );
-
-  await setDoc(doc(db,"users",result.user.uid),{
-
-   uid:result.user.uid,
-
-   name:name,
-
-   email:email,
-
-   createdAt:serverTimestamp()
-
-  });
-
-  message("Registration successful!");
-
- }catch(error){
-
-  message(error.message);
-
- }
-
-};
-
-
-window.loginUser = async function(){
-
- const email = document.getElementById("loginEmail").value.trim();
-
- const password = document.getElementById("loginPassword").value;
-
- if(!email || !password){
-
-  return message("Enter your email and password.");
-
- }
-
- try{
-
-  await signInWithEmailAndPassword(auth,email,password);
-
-  message("Login successful!");
-
- }catch(error){
-
-  message(error.message);
-
- }
-
-};
-
-
-window.logoutUser = async function(){
-
- try{
-
-  await signOut(auth);
-
-  message("You have logged out.");
-
- }catch(error){
-
-  message(error.message);
-
- }
-
-};
-
-
-onAuthStateChanged(auth,async user=>{
-
- currentUser = user;
-
- const status = document.getElementById("accountStatus");
-
- const authButton = document.getElementById("authButton");
-
- if(user){
-
-  status.textContent = "Logged in";
-
-  authButton.textContent = "My Account";
-
-  document.getElementById("authForms").classList.add("hidden");
-
-  document.getElementById("loggedAccount").classList.remove("hidden");
-
-  document.getElementById("postForm").classList.remove("hidden");
-
-  document.getElementById("postLoginNotice").classList.add("hidden");
-
-  document.getElementById("uploadLoginNotice").classList.add("hidden");
-
-  document.getElementById("adLoginNotice").classList.add("hidden");
-
-  document.getElementById("userEmail").textContent =
-   "Email: "+(user.email || "");
+  if(password.length < 6){
+    return message("Password must contain at least 6 characters.");
+  }
 
   try{
 
-   const userDoc = await getDocs(
-    query(
-     collection(db,"users"),
-     where("uid","==",user.uid)
-    )
-   );
+    const credential = await createUserWithEmailAndPassword(
+      auth,email,password
+    );
 
-   if(!userDoc.empty){
+    await updateProfile(credential.user,{
+      displayName:name
+    });
 
-    document.getElementById("userName").textContent =
-     "Name: "+(userDoc.docs[0].data().name || "User");
+    await setDoc(doc(db,"users",credential.user.uid),{
+      uid:credential.user.uid,
+      fullName:name,
+      email:email,
+      createdAt:serverTimestamp()
+    });
 
-   }
+    message("Account created successfully!");
 
   }catch(error){
-
-   console.log(error);
-
+    console.error(error);
+    message("Registration failed: " + error.message);
   }
 
-  loadPaymentHistory();
+};
 
- }else{
 
-  status.textContent = "Not logged in";
+// ACCOUNT LOGIN
 
-  authButton.textContent = "Login / Register";
+window.loginUser = async function(){
 
-  document.getElementById("authForms").classList.remove("hidden");
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
 
-  document.getElementById("loggedAccount").classList.add("hidden");
+  if(!email || !password){
+    return message("Enter your email and password.");
+  }
 
-  document.getElementById("postForm").classList.add("hidden");
+  try{
 
-  document.getElementById("postLoginNotice").classList.remove("hidden");
+    await signInWithEmailAndPassword(auth,email,password);
 
-  document.getElementById("uploadLoginNotice").classList.remove("hidden");
+    message("Login successful!");
 
-  document.getElementById("adLoginNotice").classList.remove("hidden");
+  }catch(error){
+    console.error(error);
+    message("Login failed: " + error.message);
+  }
 
-  document.getElementById("userName").textContent = "";
+};
 
-  document.getElementById("userEmail").textContent = "";
 
-  document.getElementById("paymentHistory").innerHTML =
-   '<p class="empty">Login to view your payment records.</p>';
+// LOGOUT
 
- }
+window.logoutUser = async function(){
+
+  try{
+    await signOut(auth);
+    message("You have logged out.");
+    showSection("home");
+  }catch(error){
+    message(error.message);
+  }
+
+};
+
+
+// AUTHENTICATION STATE
+
+onAuthStateChanged(auth,async user => {
+
+  currentUser = user;
+
+  const loggedOutHeader = document.getElementById("loggedOutHeader");
+  const loggedInHeader = document.getElementById("loggedInHeader");
+
+  const loggedOutAccount = document.getElementById("loggedOutAccount");
+  const loggedInAccount = document.getElementById("loggedInAccount");
+
+  const homeLogin = document.getElementById("homeLogin");
+
+  if(user){
+
+    loggedOutHeader.classList.add("hidden");
+    loggedInHeader.classList.remove("hidden");
+
+    loggedOutAccount.classList.add("hidden");
+    loggedInAccount.classList.remove("hidden");
+
+    homeLogin.classList.add("hidden");
+
+    let name = user.displayName || "StoryVerse User";
+
+    try{
+      const userDoc = await getDoc(doc(db,"users",user.uid));
+      if(userDoc.exists()){
+        name = userDoc.data().fullName || name;
+      }
+    }catch(error){
+      console.error(error);
+    }
+
+    document.getElementById("accountName").textContent =
+      "Name: " + name;
+
+    document.getElementById("accountEmail").textContent =
+      "Email: " + user.email;
+
+    loadPaymentHistory();
+
+  }else{
+
+    loggedOutHeader.classList.remove("hidden");
+    loggedInHeader.classList.add("hidden");
+
+    loggedOutAccount.classList.remove("hidden");
+    loggedInAccount.classList.add("hidden");
+
+    homeLogin.classList.remove("hidden");
+
+    document.getElementById("accountName").textContent = "";
+    document.getElementById("accountEmail").textContent = "";
+
+    document.getElementById("paymentHistory").innerHTML = "";
+
+  }
 
 });
 
 
-/* MOVIE DISCOVERY */
+// MOVIE SEARCH
 
-function movieCard(movie){
+async function searchApple(term,media){
 
- const title = movie.trackName ||
-  movie.collectionName ||
-  "Movie";
+  const url =
+    "https://itunes.apple.com/search?term=" +
+    encodeURIComponent(term) +
+    "&media=" + media +
+    "&country=ng&limit=20";
 
- const image = movie.artworkUrl100
-  ? movie.artworkUrl100.replace("100x100","400x400")
-  : "";
+  const response = await fetch(url);
 
- const description = movie.longDescription ||
-  movie.shortDescription ||
-  movie.primaryGenreName ||
-  "Movie information";
+  if(!response.ok){
+    throw new Error("Search service unavailable.");
+  }
 
- const link = movie.trackViewUrl || "";
-
- const preview = movie.previewUrl || "";
-
- return `
- <div class="card media-card">
-
-  <img src="${escapeHTML(image)}"
-   alt="${escapeHTML(title)}"
-   onerror="this.style.display='none'">
-
-  <h3>${escapeHTML(title)}</h3>
-
-  <p>${escapeHTML(description.slice(0,110))}</p>
-
-  ${preview ? `
-   <audio controls preload="none"
-    src="${escapeHTML(preview)}"></audio>
-  ` : ""}
-
-  ${link ? `
-   <a href="${escapeHTML(link)}"
-    target="_blank" rel="noopener noreferrer">
-    <button class="green">View Movie</button>
-   </a>
-  ` : ""}
-
- </div>
- `;
-
+  return await response.json();
 }
-
-
-async function getMovieResults(term){
-
- const url =
-  "https://itunes.apple.com/search?term="+
-  encodeURIComponent(term)+
-  "&media=movie&entity=movie&country=ng&limit=20";
-
- const response = await fetch(url);
-
- if(!response.ok){
-
-  throw new Error("Movie service unavailable.");
-
- }
-
- const data = await response.json();
-
- return data.results || [];
-
-}
-
 
 window.searchMovies = async function(){
 
- const term = document.getElementById("movieSearch").value.trim();
+  const term = document.getElementById("movieSearch").value.trim();
 
- if(!term){
+  if(!term) return message("Enter a movie name.");
 
-  return message("Enter a movie title.");
+  const box = document.getElementById("movieResults");
+  box.innerHTML = "<p>Searching movies...</p>";
 
- }
+  try{
 
- const box = document.getElementById("movieResults");
+    const data = await searchApple(term,"movie");
 
- box.innerHTML = '<div class="empty">Searching movies...</div>';
+    displayMovies(data.results || []);
 
- try{
+  }catch(error){
+    box.innerHTML = "<p>Unable to load movies. Try again.</p>";
+  }
 
-  const results = await getMovieResults(term);
+};
+
+window.movieCategory = async function(category){
+
+  document.getElementById("movieSearch").value = category;
+
+  const box = document.getElementById("movieResults");
+  box.innerHTML = "<p>Loading...</p>";
+
+  try{
+    const data = await searchApple(category,"movie");
+    displayMovies(data.results || []);
+  }catch(error){
+    box.innerHTML = "<p>Unable to load movies.</p>";
+  }
+
+};
+
+function displayMovies(results){
+
+  const box = document.getElementById("movieResults");
 
   if(!results.length){
-
-   box.innerHTML =
-    '<div class="empty">No movies found. Try another title.</div>';
-
-   return;
-
+    box.innerHTML = "<p>No movie results found.</p>";
+    return;
   }
 
-  box.innerHTML = results.map(movieCard).join("");
-
- }catch(error){
-
-  box.innerHTML =
-   '<div class="empty">Could not load movies. Please try again.</div>';
-
-  console.error(error);
-
- }
-
-};
-
-
-window.loadMovies = async function(){
-
- const box = document.getElementById("movieResults");
-
- box.innerHTML =
-  '<div class="empty">Discovering movies...</div>';
-
- try{
-
-  const terms = [
-   "action movies",
-   "comedy movies",
-   "Nollywood movies"
-  ];
-
-  const lists = await Promise.all(
-   terms.map(term=>getMovieResults(term))
-  );
-
-  const all = lists.flat();
-
-  const unique = [...new Map(
-   all.map(item=>[item.trackId,item])
-  ).values()];
-
-  box.innerHTML = unique.length
-   ? unique.map(movieCard).join("")
-   : '<div class="empty">No movies found.</div>';
-
- }catch(error){
-
-  box.innerHTML =
-   '<div class="empty">Movie service is temporarily unavailable.</div>';
-
-  console.error(error);
-
- }
-
-};
-
-
-/* MUSIC DISCOVERY */
-
-function musicCard(song){
-
- const title = song.trackName || "Unknown song";
-
- const artist = song.artistName || "Unknown artist";
-
- const image = song.artworkUrl100
-  ? song.artworkUrl100.replace("100x100","400x400")
-  : "";
-
- const preview = song.previewUrl || "";
-
- const link = song.trackViewUrl || "";
-
- return `
- <div class="card media-card">
-
-  <img src="${escapeHTML(image)}"
-   alt="${escapeHTML(title)}"
-   onerror="this.style.display='none'">
-
-  <h3>${escapeHTML(title)}</h3>
-
-  <p>${escapeHTML(artist)}</p>
-
-  ${preview ? `
-   <audio controls preload="none"
-    src="${escapeHTML(preview)}"></audio>
-  ` : "<p>No preview available</p>"}
-
-  ${link ? `
-   <a href="${escapeHTML(link)}"
-    target="_blank" rel="noopener noreferrer">
-    <button class="green">Open Apple Music</button>
-   </a>
-  ` : ""}
-
- </div>
- `;
-
-}
-
-
-async function getMusicResults(term){
-
- const url =
-  "https://itunes.apple.com/search?term="+
-  encodeURIComponent(term)+
-  "&media=music&entity=song&country=ng&limit=20";
-
- const response = await fetch(url);
-
- if(!response.ok){
-
-  throw new Error("Music service unavailable.");
-
- }
-
- const data = await response.json();
-
- return data.results || [];
-
-}
-
-
-window.searchMusic = async function(){
-
- const term = document.getElementById("musicSearch").value.trim();
-
- if(!term){
-
-  return message("Enter a song or artist name.");
-
- }
-
- const box = document.getElementById("musicResults");
-
- box.innerHTML = '<div class="empty">Searching music...</div>';
-
- try{
-
-  const results = await getMusicResults(term);
-
-  box.innerHTML = results.length
-   ? results.map(musicCard).join("")
-   : '<div class="empty">No music found.</div>';
-
- }catch(error){
-
-  box.innerHTML =
-   '<div class="empty">Could not load music. Try again.</div>';
-
-  console.error(error);
-
- }
-
-};
-
-
-window.loadMusic = async function(){
-
- const box = document.getElementById("musicResults");
-
- box.innerHTML =
-  '<div class="empty">Discovering music...</div>';
-
- try{
-
-  const terms = [
-   "Afrobeats",
-   "Nigerian music",
-   "Gospel music"
-  ];
-
-  const lists = await Promise.all(
-   terms.map(term=>getMusicResults(term))
-  );
-
-  const all = lists.flat();
-
-  const unique = [...new Map(
-   all.map(item=>[item.trackId,item])
-  ).values()];
-
-  box.innerHTML = unique.length
-   ? unique.map(musicCard).join("")
-   : '<div class="empty">No music found.</div>';
-
- }catch(error){
-
-  box.innerHTML =
-   '<div class="empty">Music service is temporarily unavailable.</div>';
-
-  console.error(error);
-
- }
-
-};
-
-
-/* COMMUNITY POSTS */
-
-window.createPost = async function(){
-
- if(!requireLogin()) return;
-
- const text = document.getElementById("postText").value.trim();
-
- const file = document.getElementById("postFile").files[0];
-
- if(!text && !file){
-
-  return message("Write something or attach a file.");
-
- }
-
- try{
-
-  let mediaURL = "";
-
-  let mediaType = "";
-
-  if(file){
-
-   mediaURL = await uploadFile(
-    file,
-    "posts/"+currentUser.uid+"/"+Date.now()+"_"+file.name
-   );
-
-   mediaType = file.type.startsWith("video/")
-    ? "video"
-    : "image";
-
-  }
-
-  await addDoc(collection(db,"posts"),{
-
-   uid:currentUser.uid,
-
-   email:currentUser.email,
-
-   text:text,
-
-   mediaURL:mediaURL,
-
-   mediaType:mediaType,
-
-   status:"published",
-
-   createdAt:serverTimestamp()
-
-  });
-
-  document.getElementById("postText").value = "";
-
-  document.getElementById("postFile").value = "";
-
-  message("Post published successfully!");
-
-  loadPosts();
-
- }catch(error){
-
-  message(error.message);
-
- }
-
-};
-
-
-window.loadPosts = async function(){
-
- const box = document.getElementById("postsList");
-
- box.innerHTML =
-  '<div class="empty">Loading posts...</div>';
-
- try{
-
-  const snapshot = await getDocs(
-   query(
-    collection(db,"posts"),
-    orderBy("createdAt","desc")
-   )
-  );
-
-  if(snapshot.empty){
-
-   box.innerHTML =
-    '<div class="empty">No posts yet. Be the first to post!</div>';
-
-   return;
-
-  }
-
-  box.innerHTML = snapshot.docs.map(docSnap=>{
-
-   const post = docSnap.data();
-
-   let media = "";
-
-   if(post.mediaURL && post.mediaType==="image"){
-
-    media =
-     `<img src="${escapeHTML(post.mediaURL)}" alt="Post image">`;
-
-   }
-
-   if(post.mediaURL && post.mediaType==="video"){
-
-    media =
-     `<video controls src="${escapeHTML(post.mediaURL)}"></video>`;
-
-   }
-
-   return `
-    <div class="post">
-
-     <p>${escapeHTML(post.email || "StoryVerse user")}</p>
-
-     <p>${escapeHTML(post.text || "")}</p>
-
-     ${media}
-
-    </div>
-   `;
+  box.innerHTML = results.map(movie => {
+
+    const image = escapeHTML(movie.artworkUrl100 || "");
+    const title = escapeHTML(movie.trackName || "Movie");
+    const description = escapeHTML(movie.longDescription || movie.shortDescription || "Movie listing.");
+
+    const link = safeURL(movie.trackViewUrl);
+
+    return `
+      <div class="card">
+        ${image ? `<img src="${image}" alt="">` : ""}
+        <h3>${title}</h3>
+        <p>${description}</p>
+        ${link ? `<a href="${link}" target="_blank" rel="noopener">View Movie Listing</a>` : ""}
+      </div>
+    `;
 
   }).join("");
 
- }catch(error){
-
-  box.innerHTML =
-   '<div class="empty">Unable to load posts.</div>';
-
-  console.error(error);
-
- }
-
-};
+}
 
 
-/* CONTENT SUBMISSION */
+// MUSIC SEARCH
 
-window.submitContent = async function(){
+window.searchMusic = async function(){
 
- if(!requireLogin()) return;
+  const term = document.getElementById("musicSearch").value.trim();
 
- const type = document.getElementById("contentType").value;
+  if(!term) return message("Enter a song or artist.");
 
- const title = document.getElementById("contentTitle").value.trim();
+  const box = document.getElementById("musicResults");
+  box.innerHTML = "<p>Searching music...</p>";
 
- const artist = document.getElementById("contentArtist").value.trim();
+  try{
 
- const description =
-  document.getElementById("contentDescription").value.trim();
+    const data = await searchApple(term,"music");
 
- const file = document.getElementById("contentFile").files[0];
+    displayMusic(data.results || []);
 
- const cover = document.getElementById("contentCover").files[0];
-
- const confirmed =
-  document.getElementById("rightsConfirm").checked;
-
- if(!title || !file){
-
-  return message("Enter a title and choose a content file.");
-
- }
-
- if(!confirmed){
-
-  return message(
-   "Please confirm that you own or have permission to distribute this content."
-  );
-
- }
-
- try{
-
-  message("Uploading your submission. Please wait...");
-
-  const fileURL = await uploadFile(
-   file,
-   "submissions/"+currentUser.uid+"/"+Date.now()+"_"+file.name
-  );
-
-  let coverURL = "";
-
-  if(cover){
-
-   coverURL = await uploadFile(
-    cover,
-    "submission-covers/"+currentUser.uid+"/"+Date.now()+"_"+cover.name
-   );
-
+  }catch(error){
+    box.innerHTML = "<p>Unable to load music.</p>";
   }
 
-  await addDoc(collection(db,"submissions"),{
-
-   uid:currentUser.uid,
-
-   email:currentUser.email,
-
-   type:type,
-
-   title:title,
-
-   artist:artist,
-
-   description:description,
-
-   fileURL:fileURL,
-
-   coverURL:coverURL,
-
-   originalFileName:file.name,
-
-   status:"pending",
-
-   createdAt:serverTimestamp()
-
-  });
-
-  document.getElementById("contentTitle").value = "";
-
-  document.getElementById("contentArtist").value = "";
-
-  document.getElementById("contentDescription").value = "";
-
-  document.getElementById("contentFile").value = "";
-
-  document.getElementById("contentCover").value = "";
-
-  document.getElementById("rightsConfirm").checked = false;
-
-  message("Your content has been submitted for admin approval.");
-
- }catch(error){
-
-  message(error.message);
-
- }
-
 };
 
+window.musicCategory = async function(category){
 
-/* ADVERTISEMENT SUBMISSION */
+  document.getElementById("musicSearch").value = category;
 
-window.submitAd = async function(){
+  const box = document.getElementById("musicResults");
+  box.innerHTML = "<p>Loading...</p>";
 
- if(!requireLogin()) return;
-
- const name = document.getElementById("adName").value.trim();
-
- const description =
-  document.getElementById("adDescription").value.trim();
-
- const link = document.getElementById("adLink").value.trim();
-
- const select = document.getElementById("adPackage");
-
- const packageName = select.value;
-
- const amount = Number(
-  select.selectedOptions[0].dataset.amount
- );
-
- if(!name || !description){
-
-  return message(
-   "Enter your advertisement name and description."
-  );
-
- }
-
- if(link && !/^https?:\/\//i.test(link)){
-
-  return message(
-   "Enter a valid link beginning with https:// or http://"
-  );
-
- }
-
- try{
-
-  const result = await addDoc(
-   collection(db,"advertisements"),
-   {
-
-    uid:currentUser.uid,
-
-    email:currentUser.email,
-
-    name:name,
-
-    description:description,
-
-    link:link,
-
-    package:packageName,
-
-    amount:amount,
-
-    status:"awaiting_payment",
-
-    createdAt:serverTimestamp()
-
-   }
-  );
-
-  pendingAdId = result.id;
-
-  document.getElementById("paymentService").value =
-   "Advertisement";
-
-  document.getElementById("paymentAmount").value = amount;
-
-  showSection("payment");
-
-  message(
-   "Advertisement submitted. Please pay and upload your payment proof."
-  );
-
- }catch(error){
-
-  message(error.message);
-
- }
-
-};
-
-
-/* PAYMENT */
-
-window.copyAccount = async function(){
-
- try{
-
-  await navigator.clipboard.writeText("6587578800");
-
-  message("OPay account number copied.");
-
- }catch(error){
-
-  message("OPay account number: 6587578800");
-
- }
-
-};
-
-
-window.submitPayment = async function(){
-
- if(!requireLogin()) return;
-
- const service =
-  document.getElementById("paymentService").value;
-
- const amount =
-  Number(document.getElementById("paymentAmount").value);
-
- const reference =
-  document.getElementById("paymentReference").value.trim();
-
- const file =
-  document.getElementById("paymentFile").files[0];
-
- if(!amount || amount<=0 || !file){
-
-  return message(
-   "Enter the amount and upload your payment screenshot."
-  );
-
- }
-
- if(!file.type.startsWith("image/")){
-
-  return message("Please upload an image of your payment proof.");
-
- }
-
- try{
-
-  message("Uploading payment proof...");
-
-  const proofURL = await uploadFile(
-   file,
-   "payment-proofs/"+currentUser.uid+"/"+Date.now()+"_"+file.name
-  );
-
-  await addDoc(collection(db,"payments"),{
-
-   uid:currentUser.uid,
-
-   email:currentUser.email,
-
-   service:service,
-
-   amount:amount,
-
-   reference:reference,
-
-   proofURL:proofURL,
-
-   advertisementId:
-    service==="Advertisement" ? pendingAdId : null,
-
-   status:"pending",
-
-   createdAt:serverTimestamp()
-
-  });
-
-  document.getElementById("paymentAmount").value = "";
-
-  document.getElementById("paymentReference").value = "";
-
-  document.getElementById("paymentFile").value = "";
-
-  pendingAdId = null;
-
-  message(
-   "Payment proof submitted. Admin will verify your payment."
-  );
-
-  loadPaymentHistory();
-
- }catch(error){
-
-  message(error.message);
-
- }
-
-};
-
-
-window.loadPaymentHistory = async function(){
-
- const box = document.getElementById("paymentHistory");
-
- if(!currentUser){
-
-  box.innerHTML =
-   '<p class="empty">Login to view your payment records.</p>';
-
-  return;
-
- }
-
- box.innerHTML =
-  '<p>Loading payment records...</p>';
-
- try{
-
-  const snapshot = await getDocs(
-   query(
-    collection(db,"payments"),
-    where("uid","==",currentUser.uid)
-   )
-  );
-
-  if(snapshot.empty){
-
-   box.innerHTML =
-    '<p class="empty">No payment records yet.</p>';
-
-   return;
-
+  try{
+    const data = await searchApple(category,"music");
+    displayMusic(data.results || []);
+  }catch(error){
+    box.innerHTML = "<p>Unable to load music.</p>";
   }
 
-  const records = snapshot.docs.map(d=>d.data());
-
-  records.sort((a,b)=>{
-
-   const dateA = a.createdAt?.seconds || 0;
-
-   const dateB = b.createdAt?.seconds || 0;
-
-   return dateB-dateA;
-
-  });
-
-  box.innerHTML = records.map(item=>`
-
-   <div class="card" style="margin:10px 0">
-
-    <h3>${escapeHTML(item.service)}</h3>
-
-    <p>Amount: ₦${Number(item.amount).toLocaleString()}</p>
-
-    <p>Reference: ${escapeHTML(item.reference || "Not supplied")}</p>
-
-    <span class="status">
-     ${escapeHTML(item.status || "pending")}
-    </span>
-
-   </div>
-
-  `).join("");
-
- }catch(error){
-
-  box.innerHTML =
-   '<p>Unable to load payment records.</p>';
-
-  console.error(error);
-
- }
-
 };
 
+function displayMusic(results){
 
-/* HOME CONTENT */
+  const box = document.getElementById("musicResults");
 
-async function loadHome(){
+  if(!results.length){
+    box.innerHTML = "<p>No music results found.</p>";
+    return;
+  }
 
- try{
+  box.innerHTML = results.map(song => {
 
-  const movies = await getMovieResults("popular movies");
+    const image = escapeHTML(song.artworkUrl100 || "");
+    const title = escapeHTML(song.trackName || "Song");
+    const artist = escapeHTML(song.artistName || "Unknown artist");
 
-  document.getElementById("homeMovies").innerHTML =
-   movies.slice(0,6).map(movieCard).join("");
+    const preview = safeURL(song.previewUrl);
+    const listing = safeURL(song.trackViewUrl);
 
- }catch(error){
+    return `
+      <div class="card">
+        ${image ? `<img src="${image}" alt="">` : ""}
+        <h3>${title}</h3>
+        <p>${artist}</p>
 
-  document.getElementById("homeMovies").innerHTML =
-   '<div class="empty">Movies temporarily unavailable.</div>';
+        ${preview ? `
+          <audio controls class="preview">
+            <source src="${preview}">
+          </audio>
+        ` : "<p>No preview available.</p>"}
 
- }
+        ${listing ? `<a href="${listing}" target="_blank" rel="noopener">View Music Listing</a>` : ""}
+      </div>
+    `;
 
- try{
-
-  const music = await getMusicResults("Afrobeats");
-
-  document.getElementById("homeMusic").innerHTML =
-   music.slice(0,6).map(musicCard).join("");
-
- }catch(error){
-
-  document.getElementById("homeMusic").innerHTML =
-   '<div class="empty">Music temporarily unavailable.</div>';
-
- }
+  }).join("");
 
 }
 
 
-/* START WEBSITE */
+// CREATE COMMUNITY POST
 
-loadHome();
+window.createPost = async function(){
 
-loadMovies();
+  if(!requireLogin()) return;
 
-loadMusic();
+  const text = document.getElementById("postText").value.trim();
+  const file = document.getElementById("postFile").files[0];
+
+  if(!text && !file){
+    return message("Write something or select a file.");
+  }
+
+  if(file && !checkFile(file,100*1024*1024,["image/","video/"])){
+    return;
+  }
+
+  try{
+
+    let fileURL = "";
+
+    if(file){
+      fileURL = await uploadFile(
+        file,
+        `posts/${currentUser.uid}/${Date.now()}_${file.name}`,
+        100*1024*1024,
+        ["image/","video/"]
+      );
+    }
+
+    await addDoc(collection(db,"posts"),{
+      uid:currentUser.uid,
+      author:currentUser.displayName || currentUser.email,
+      text:text,
+      fileURL:fileURL,
+      fileType:file ? file.type : "",
+      status:"published",
+      createdAt:serverTimestamp()
+    });
+
+    document.getElementById("postText").value = "";
+    document.getElementById("postFile").value = "";
+
+    message("Post published successfully!");
+
+    loadPosts();
+
+  }catch(error){
+    console.error(error);
+    message("Post failed: " + error.message);
+  }
+
+};
+
+
+// LOAD COMMUNITY POSTS
+
+window.loadPosts = async function(){
+
+  const box = document.getElementById("postsList");
+
+  box.innerHTML = "<p>Loading posts...</p>";
+
+  try{
+
+    const q = query(
+      collection(db,"posts"),
+      orderBy("createdAt","desc")
+    );
+
+    const snapshot = await getDocs(q);
+
+    if(snapshot.empty){
+      box.innerHTML = "<p>No community posts yet.</p>";
+      return;
+    }
+
+    box.innerHTML = snapshot.docs.map(document => {
+
+      const post = document.data();
+
+      const text = escapeHTML(post.text || "");
+      const author = escapeHTML(post.author || "StoryVerse User");
+      const url = safeURL(post.fileURL || "");
+
+      let media = "";
+
+      if(url && (post.fileType || "").startsWith("image/")){
+        media = `<img src="${url}" alt="">`;
+      }else if(url && (post.fileType || "").startsWith("video/")){
+        media = `<video controls class="preview" src="${url}"></video>`;
+      }
+
+      return `
+        <div class="card">
+          <h3>${author}</h3>
+          <p>${text}</p>
+          ${media}
+        </div>
+      `;
+
+    }).join("");
+
+  }catch(error){
+    console.error(error);
+    box.innerHTML = "<p>Unable to load community posts.</p>";
+  }
+
+};
+
+
+// CONTENT SUBMISSION
+
+window.submitContent = async function(){
+
+  if(!requireLogin()) return;
+
+  const type = document.getElementById("contentType").value;
+  const title = document.getElementById("contentTitle").value.trim();
+  const owner = document.getElementById("contentOwner").value.trim();
+  const description = document.getElementById("contentDescription").value.trim();
+
+  const file = document.getElementById("contentFile").files[0];
+  const cover = document.getElementById("contentCover").files[0];
+
+  const confirmed = document.getElementById("ownershipConfirm").checked;
+
+  if(!title || !owner || !file){
+    return message("Complete the required content fields.");
+  }
+
+  if(!confirmed){
+    return message("Confirm that you own or have permission to submit this content.");
+  }
+
+  if(!checkFile(file,100*1024*1024,["audio/","video/"])){
+    return;
+  }
+
+  if(cover && !checkFile(cover,10*1024*1024,["image/"])){
+    return;
+  }
+
+  try{
+
+    const fileURL = await uploadFile(
+      file,
+      `submissions/${currentUser.uid}/${Date.now()}_${file.name}`,
+      100*1024*1024,
+      ["audio/","video/"]
+    );
+
+    let coverURL = "";
+
+    if(cover){
+      coverURL = await uploadFile(
+        cover,
+        `submission-covers/${currentUser.uid}/${Date.now()}_${cover.name}`,
+        10*1024*1024,
+        ["image/"]
+      );
+    }
+
+    await addDoc(collection(db,"submissions"),{
+      uid:currentUser.uid,
+      type:type,
+      title:title,
+      owner:owner,
+      description:description,
+      fileURL:fileURL,
+      coverURL:coverURL,
+      status:"pending",
+      createdAt:serverTimestamp()
+    });
+
+    message("Your content has been submitted for approval.");
+
+    document.getElementById("contentTitle").value = "";
+    document.getElementById("contentOwner").value = "";
+    document.getElementById("contentDescription").value = "";
+    document.getElementById("contentFile").value = "";
+    document.getElementById("contentCover").value = "";
+    document.getElementById("ownershipConfirm").checked = false;
+
+  }catch(error){
+    console.error(error);
+    message("Submission failed: " + error.message);
+  }
+
+};
+
+
+// ADVERTISEMENT SELECTION
+
+window.selectAd = function(days,amount){
+
+  selectedAd = {days,amount};
+
+  document.getElementById("selectedAdText").textContent =
+    days + " days advertisement - ₦" + amount.toLocaleString();
+
+  document.getElementById("adForm").classList.remove("hidden");
+
+  document.getElementById("paymentAmount").value = amount;
+
+  document.getElementById("paymentService").value = "Advertisement";
+
+};
+
+
+// ADVERTISEMENT REQUEST
+
+window.submitAd = async function(){
+
+  if(!requireLogin()) return;
+
+  if(!selectedAd){
+    return message("Select an advertisement package.");
+  }
+
+  const title = document.getElementById("adTitle").value.trim();
+  const description = document.getElementById("adDescription").value.trim();
+  const link = document.getElementById("adLink").value.trim();
+
+  if(!title || !description || !link){
+    return message("Complete all advertisement details.");
+  }
+
+  const safeLink = safeURL(link);
+
+  if(!safeLink){
+    return message("Enter a valid website link beginning with http:// or https://");
+  }
+
+  try{
+
+    const ad = await addDoc(collection(db,"advertisements"),{
+      uid:currentUser.uid,
+      title:title,
+      description:description,
+      link:safeLink,
+      days:selectedAd.days,
+      amount:selectedAd.amount,
+      status:"awaiting_payment",
+      createdAt:serverTimestamp()
+    });
+
+    document.getElementById("paymentAmount").value = selectedAd.amount;
+    document.getElementById("paymentService").value = "Advertisement";
+
+    message("Advertisement request created. Please complete payment and submit proof.");
+
+    showSection("payment");
+
+  }catch(error){
+    console.error(error);
+    message("Advertisement request failed: " + error.message);
+  }
+
+};
+
+
+// COPY OPay ACCOUNT
+
+window.copyAccount = async function(){
+
+  try{
+    await navigator.clipboard.writeText("6587578800");
+    message("OPay account number copied.");
+  }catch(error){
+    message("Account number: 6587578800");
+  }
+
+};
+
+
+// SUBMIT PAYMENT
+
+window.submitPayment = async function(){
+
+  if(!requireLogin()) return;
+
+  const service = document.getElementById("paymentService").value;
+
+  const amount = Number(
+    document.getElementById("paymentAmount").value
+  );
+
+  const reference = document.getElementById("transactionReference").value.trim();
+
+  const screenshot = document.getElementById("paymentScreenshot").files[0];
+
+  if(!amount || amount <= 0 || !reference || !screenshot){
+    return message("Enter the amount, reference and screenshot.");
+  }
+
+  if(!checkFile(screenshot,10*1024*1024,["image/"])){
+    return;
+  }
+
+  try{
+
+    const screenshotURL = await uploadFile(
+      screenshot,
+      `payment-proofs/${currentUser.uid}/${Date.now()}_${screenshot.name}`,
+      10*1024*1024,
+      ["image/"]
+    );
+
+    await addDoc(collection(db,"payments"),{
+      uid:currentUser.uid,
+      service:service,
+      amount:amount,
+      reference:reference,
+      screenshotURL:screenshotURL,
+      status:"pending",
+      createdAt:serverTimestamp()
+    });
+
+    message("Payment proof submitted. Await admin verification.");
+
+    document.getElementById("paymentAmount").value = "";
+    document.getElementById("transactionReference").value = "";
+    document.getElementById("paymentScreenshot").value = "";
+
+    loadPaymentHistory();
+
+  }catch(error){
+    console.error(error);
+    message("Payment submission failed: " + error.message);
+  }
+
+};
+
+
+// PAYMENT HISTORY
+
+window.loadPaymentHistory = async function(){
+
+  const box = document.getElementById("paymentHistory");
+
+  if(!currentUser){
+    box.innerHTML = "";
+    return;
+  }
+
+  box.innerHTML = "<p>Loading payment history...</p>";
+
+  try{
+
+    const q = query(
+      collection(db,"payments"),
+      where("uid","==",currentUser.uid)
+    );
+
+    const snapshot = await getDocs(q);
+
+    if(snapshot.empty){
+      box.innerHTML = "<p>No payment records found.</p>";
+      return;
+    }
+
+    const records = snapshot.docs.map(d => d.data());
+
+    records.sort((a,b) => {
+      const dateA = a.createdAt?.toMillis?.() || 0;
+      const dateB = b.createdAt?.toMillis?.() || 0;
+      return dateB-dateA;
+    });
+
+    box.innerHTML = records.map(payment => {
+
+      return `
+        <div class="card">
+          <h3>${escapeHTML(payment.service)}</h3>
+          <p>Amount: ₦${Number(payment.amount).toLocaleString()}</p>
+          <p>Reference: ${escapeHTML(payment.reference)}</p>
+          <span class="status">${escapeHTML(payment.status)}</span>
+        </div>
+      `;
+
+    }).join("");
+
+  }catch(error){
+    console.error(error);
+    box.innerHTML = "<p>Unable to load payment history.</p>";
+  }
+
+};
 
 </script>
 
