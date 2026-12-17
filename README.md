@@ -33,10 +33,11 @@ body{
 
 header{
  background:#111c2e;
- padding:16px;
+ padding:15px;
  display:flex;
  align-items:center;
  justify-content:space-between;
+ gap:10px;
  position:sticky;
  top:0;
  z-index:10;
@@ -49,6 +50,12 @@ header{
  color:var(--green);
 }
 
+.header-right{
+ display:flex;
+ align-items:center;
+ gap:8px;
+}
+
 button{
  border:0;
  border-radius:9px;
@@ -57,10 +64,25 @@ button{
  cursor:pointer;
 }
 
-.primary{background:var(--primary);color:white}
-.green{background:var(--green);color:#06150d}
-.danger{background:var(--red);color:white}
-.secondary{background:var(--card2);color:white}
+.primary{
+ background:var(--primary);
+ color:white;
+}
+
+.green{
+ background:var(--green);
+ color:#06150d;
+}
+
+.danger{
+ background:var(--red);
+ color:white;
+}
+
+.secondary{
+ background:var(--card2);
+ color:white;
+}
 
 input,textarea,select{
  width:100%;
@@ -73,13 +95,13 @@ input,textarea,select{
  outline:none;
 }
 
+input[type="checkbox"]{
+ width:auto;
+}
+
 textarea{
  min-height:100px;
  resize:vertical;
-}
-
-input[type="checkbox"]{
- width:auto;
 }
 
 .container{
@@ -89,15 +111,22 @@ input[type="checkbox"]{
  padding:15px;
 }
 
-.section{display:none}
-.section.active{display:block}
+.section{
+ display:none;
+}
+
+.section.active{
+ display:block;
+}
 
 h2{
  margin:15px 0;
  font-size:21px;
 }
 
-h3{margin-bottom:8px}
+h3{
+ margin-bottom:8px;
+}
 
 p{
  color:var(--muted);
@@ -147,7 +176,9 @@ p{
  margin:9px 0 5px;
 }
 
-.media-card p{font-size:12px}
+.media-card p{
+ font-size:12px;
+}
 
 .media-card button{
  width:100%;
@@ -167,7 +198,7 @@ audio{
  width:100%;
  background:#111c2e;
  display:flex;
- justify-content:space-around;
+ justify-content:flex-start;
  overflow-x:auto;
  padding:9px 3px;
  z-index:20;
@@ -175,14 +206,16 @@ audio{
 }
 
 .nav button{
- flex:0 0 auto;
  background:transparent;
  color:#b9c5d8;
- padding:8px 5px;
+ padding:8px 10px;
  font-size:11px;
+ min-width:68px;
 }
 
-.nav button.active{color:var(--green)}
+.nav button.active{
+ color:var(--green);
+}
 
 .form-box{
  background:var(--card);
@@ -215,7 +248,9 @@ audio{
  border-radius:9px;
 }
 
-.hidden{display:none!important}
+.hidden{
+ display:none!important;
+}
 
 .empty{
  text-align:center;
@@ -232,7 +267,11 @@ audio{
  font-size:13px;
 }
 
-a{text-decoration:none}
+hr{
+ border:0;
+ border-top:1px solid #34445c;
+ margin:15px 0;
+}
 
 @media(min-width:700px){
  .grid{
@@ -245,8 +284,23 @@ a{text-decoration:none}
 <body>
 
 <header>
+
  <div class="logo">StoryVerse</div>
- <div id="accountStatus" class="small">Not logged in</div>
+
+ <div class="header-right">
+
+  <span id="accountStatus" class="small">
+   Not logged in
+  </span>
+
+  <button id="authButton"
+   class="green"
+   onclick="openAccount()">
+   Login / Register
+  </button>
+
+ </div>
+
 </header>
 
 <div class="container">
@@ -255,11 +309,32 @@ a{text-decoration:none}
 <section id="home" class="section active">
 
  <div class="hero">
+
   <h1>Welcome to StoryVerse</h1>
-  <p>Discover movies, music, entertainment and connect with people.</p>
+
+  <p>
+   Discover movies, music, entertainment and connect with people.
+  </p>
+
   <br>
-  <button class="green" onclick="showSection('movies')">Explore Movies</button>
-  <button class="secondary" onclick="showSection('music')">Explore Music</button>
+
+  <button class="green"
+   onclick="showSection('movies')">
+   Explore Movies
+  </button>
+
+  <button class="secondary"
+   onclick="showSection('music')">
+   Explore Music
+  </button>
+
+  <br><br>
+
+  <button class="primary"
+   onclick="openAccount()">
+   Join StoryVerse
+  </button>
+
  </div>
 
  <div class="notice">
@@ -267,17 +342,23 @@ a{text-decoration:none}
  </div>
 
  <h2>Featured Movies</h2>
+
  <div id="homeMovies" class="grid">
   <div class="empty">Loading movies...</div>
  </div>
 
  <h2>Featured Music</h2>
+
  <div id="homeMusic" class="grid">
   <div class="empty">Loading music...</div>
  </div>
 
  <h2>Community</h2>
- <button class="primary" onclick="showSection('community')">Visit Community</button>
+
+ <button class="primary"
+  onclick="showSection('community')">
+  Visit Community
+ </button>
 
 </section>
 
@@ -289,17 +370,27 @@ a{text-decoration:none}
 
  <p>Search movies automatically without entering an API key.</p>
 
- <input id="movieSearch" placeholder="Search movie title...">
+ <input id="movieSearch"
+  placeholder="Search movie title..."
+  onkeydown="if(event.key==='Enter')searchMovies()">
 
- <button class="primary" onclick="searchMovies()">Search Movies</button>
- <button class="secondary" onclick="loadMovies()">Discover Movies</button>
+ <button class="primary" onclick="searchMovies()">
+  Search Movies
+ </button>
 
- <div id="movieResults" class="grid" style="margin-top:15px">
+ <button class="secondary" onclick="loadMovies()">
+  Discover Movies
+ </button>
+
+ <div id="movieResults" class="grid"
+  style="margin-top:15px">
+
   <div class="empty">Loading movies...</div>
+
  </div>
 
  <p class="small" style="margin-top:15px">
- Movie information and store links are supplied by Apple's public search catalogue.
+  Movie information, previews where available, and store links are supplied by Apple's public search catalogue.
  </p>
 
 </section>
@@ -312,17 +403,27 @@ a{text-decoration:none}
 
  <p>Find songs, artists, album covers and available previews.</p>
 
- <input id="musicSearch" placeholder="Search song or artist...">
+ <input id="musicSearch"
+  placeholder="Search song or artist..."
+  onkeydown="if(event.key==='Enter')searchMusic()">
 
- <button class="primary" onclick="searchMusic()">Search Music</button>
- <button class="secondary" onclick="loadMusic()">Discover Music</button>
+ <button class="primary" onclick="searchMusic()">
+  Search Music
+ </button>
 
- <div id="musicResults" class="grid" style="margin-top:15px">
+ <button class="secondary" onclick="loadMusic()">
+  Discover Music
+ </button>
+
+ <div id="musicResults" class="grid"
+  style="margin-top:15px">
+
   <div class="empty">Loading music...</div>
+
  </div>
 
  <p class="small" style="margin-top:15px">
- Music previews and artwork are displayed to promote their corresponding Apple Music listings.
+  Music previews and artwork promote their corresponding Apple Music listings.
  </p>
 
 </section>
@@ -334,19 +435,30 @@ a{text-decoration:none}
  <h2>🌍 Community Posts</h2>
 
  <div id="postLoginNotice" class="notice">
-  Login to create a community post.
+  Login or create an account to publish a community post.
+  <br><br>
+
+  <button class="green" onclick="openAccount()">
+   Login / Create Account
+  </button>
  </div>
 
  <div id="postForm" class="form-box hidden">
 
   <h3>Create a Post</h3>
 
-  <textarea id="postText" placeholder="What's on your mind?"></textarea>
+  <textarea id="postText"
+   placeholder="What's on your mind?"></textarea>
 
   <label>Attach image or video (optional)</label>
-  <input type="file" id="postFile" accept="image/*,video/*">
 
-  <button class="green" onclick="createPost()">Publish Post</button>
+  <input type="file"
+   id="postFile"
+   accept="image/*,video/*">
+
+  <button class="green" onclick="createPost()">
+   Publish Post
+  </button>
 
  </div>
 
@@ -362,39 +474,70 @@ a{text-decoration:none}
 
  <h2>📤 Submit Your Content</h2>
 
- <p>Submit movies or music that you own or have permission to distribute.</p>
+ <p>
+  Submit movies or music that you own or have permission to distribute.
+ </p>
+
+ <div id="uploadLoginNotice" class="notice">
+
+  Login to submit your movie or music.
+
+  <br><br>
+
+  <button class="green" onclick="openAccount()">
+   Login / Register
+  </button>
+
+ </div>
 
  <div class="form-box">
 
   <h3>Content Submission</h3>
 
   <label>Content Type</label>
+
   <select id="contentType">
    <option value="Movie">Movie</option>
    <option value="Music">Music</option>
   </select>
 
   <label>Title</label>
-  <input id="contentTitle" placeholder="Enter movie or song title">
+
+  <input id="contentTitle"
+   placeholder="Enter movie or song title">
 
   <label>Artist / Owner</label>
-  <input id="contentArtist" placeholder="Artist or content owner">
+
+  <input id="contentArtist"
+   placeholder="Artist or content owner">
 
   <label>Description</label>
-  <textarea id="contentDescription" placeholder="Describe your content"></textarea>
+
+  <textarea id="contentDescription"
+   placeholder="Describe your content"></textarea>
 
   <label>Upload file</label>
-  <input type="file" id="contentFile" accept="video/*,audio/*">
+
+  <input type="file"
+   id="contentFile"
+   accept="video/*,audio/*">
 
   <label>Poster / Cover Image (optional)</label>
-  <input type="file" id="contentCover" accept="image/*">
+
+  <input type="file"
+   id="contentCover"
+   accept="image/*">
 
   <label>
    <input type="checkbox" id="rightsConfirm">
    I own this content or have permission to distribute it.
   </label>
 
-  <button class="green" onclick="submitContent()">Submit for Approval</button>
+  <br><br>
+
+  <button class="green" onclick="submitContent()">
+   Submit for Approval
+  </button>
 
  </div>
 
@@ -410,7 +553,9 @@ a{text-decoration:none}
 
  <h2>📢 Advertise on StoryVerse</h2>
 
- <p>Promote your business, product, service or website to StoryVerse visitors.</p>
+ <p>
+  Promote your business, product, service or website to StoryVerse visitors.
+ </p>
 
  <div class="form-box">
 
@@ -455,25 +600,60 @@ a{text-decoration:none}
 
   <h3>Submit Advertisement</h3>
 
+  <div id="adLoginNotice" class="notice">
+   Login to advertise on StoryVerse.
+
+   <br><br>
+
+   <button class="green" onclick="openAccount()">
+    Login / Register
+   </button>
+  </div>
+
   <label>Business / Advertisement Name</label>
-  <input id="adName" placeholder="Enter business name">
+
+  <input id="adName"
+   placeholder="Enter business name">
 
   <label>Advertisement Description</label>
-  <textarea id="adDescription" placeholder="Describe your advertisement"></textarea>
+
+  <textarea id="adDescription"
+   placeholder="Describe your advertisement"></textarea>
 
   <label>Website or WhatsApp Link</label>
-  <input id="adLink" placeholder="https://...">
+
+  <input id="adLink"
+   placeholder="https://...">
 
   <label>Choose Package</label>
+
   <select id="adPackage">
-   <option value="1 Day - ₦1,000" data-amount="1000">1 Day - ₦1,000</option>
-   <option value="3 Days - ₦2,000" data-amount="2000">3 Days - ₦2,000</option>
-   <option value="7 Days - ₦5,000" data-amount="5000">7 Days - ₦5,000</option>
-   <option value="14 Days - ₦8,000" data-amount="8000">14 Days - ₦8,000</option>
-   <option value="30 Days - ₦15,000" data-amount="15000">30 Days - ₦15,000</option>
+
+   <option value="1 Day - ₦1,000" data-amount="1000">
+    1 Day - ₦1,000
+   </option>
+
+   <option value="3 Days - ₦2,000" data-amount="2000">
+    3 Days - ₦2,000
+   </option>
+
+   <option value="7 Days - ₦5,000" data-amount="5000">
+    7 Days - ₦5,000
+   </option>
+
+   <option value="14 Days - ₦8,000" data-amount="8000">
+    14 Days - ₦8,000
+   </option>
+
+   <option value="30 Days - ₦15,000" data-amount="15000">
+    30 Days - ₦15,000
+   </option>
+
   </select>
 
-  <button class="green" onclick="submitAd()">Continue to Payment</button>
+  <button class="green" onclick="submitAd()">
+   Continue to Payment
+  </button>
 
  </div>
 
@@ -495,9 +675,13 @@ a{text-decoration:none}
 
   <p>Bank: OPay</p>
 
-  <h2 style="color:var(--green)">6587578800</h2>
+  <h2 style="color:var(--green)">
+   6587578800
+  </h2>
 
-  <button class="secondary" onclick="copyAccount()">Copy Account Number</button>
+  <button class="secondary" onclick="copyAccount()">
+   Copy Account Number
+  </button>
 
   <p class="small">
    Verify the beneficiary name displayed by OPay before sending money.
@@ -510,29 +694,50 @@ a{text-decoration:none}
   <h3>Submit Payment Proof</h3>
 
   <label>Payment For</label>
+
   <select id="paymentService">
+
    <option value="Advertisement">Advertisement</option>
+
    <option value="Sponsored Post">Sponsored Post</option>
+
    <option value="Featured Music">Featured Music</option>
+
    <option value="Featured Movie">Featured Movie</option>
+
    <option value="Premium Membership">Premium Membership</option>
+
   </select>
 
   <label>Amount Paid (₦)</label>
-  <input id="paymentAmount" type="number" min="1" placeholder="Enter amount paid">
+
+  <input id="paymentAmount"
+   type="number"
+   min="1"
+   placeholder="Enter amount paid">
 
   <label>Transaction Reference</label>
-  <input id="paymentReference" placeholder="Enter transaction reference">
+
+  <input id="paymentReference"
+   placeholder="Enter transaction reference">
 
   <label>Upload Payment Screenshot</label>
-  <input type="file" id="paymentFile" accept="image/*">
 
-  <button class="green" onclick="submitPayment()">Submit Payment Proof</button>
+  <input type="file"
+   id="paymentFile"
+   accept="image/*">
+
+  <button class="green" onclick="submitPayment()">
+   Submit Payment Proof
+  </button>
 
  </div>
 
  <h3>My Payment Records</h3>
- <div id="paymentHistory"></div>
+
+ <div id="paymentHistory">
+  <p class="empty">Login to view your payment records.</p>
+ </div>
 
 </section>
 
@@ -548,25 +753,38 @@ a{text-decoration:none}
 
    <h3>Create Account</h3>
 
-   <input id="registerName" placeholder="Your full name">
+   <input id="registerName"
+    placeholder="Your full name">
 
-   <input id="registerEmail" type="email" placeholder="Email address">
+   <input id="registerEmail"
+    type="email"
+    placeholder="Email address">
 
-   <input id="registerPassword" type="password" placeholder="Create password">
+   <input id="registerPassword"
+    type="password"
+    placeholder="Create password">
 
-   <button class="green" onclick="registerUser()">Register</button>
+   <button class="green" onclick="registerUser()">
+    Create Account
+   </button>
 
   </div>
 
   <div class="form-box">
 
-   <h3>Login</h3>
+   <h3>Already Have an Account?</h3>
 
-   <input id="loginEmail" type="email" placeholder="Email address">
+   <input id="loginEmail"
+    type="email"
+    placeholder="Email address">
 
-   <input id="loginPassword" type="password" placeholder="Password">
+   <input id="loginPassword"
+    type="password"
+    placeholder="Password">
 
-   <button class="primary" onclick="loginUser()">Login</button>
+   <button class="primary" onclick="loginUser()">
+    Login
+   </button>
 
   </div>
 
@@ -577,11 +795,14 @@ a{text-decoration:none}
   <h3>Account Details</h3>
 
   <p id="userName"></p>
+
   <p id="userEmail"></p>
 
   <br>
 
-  <button class="danger" onclick="logoutUser()">Logout</button>
+  <button class="danger" onclick="logoutUser()">
+   Logout
+  </button>
 
  </div>
 
@@ -593,21 +814,38 @@ a{text-decoration:none}
 <!-- BOTTOM NAVIGATION -->
 <nav class="nav">
 
- <button class="active" onclick="showSection('home',this)">🏠<br>Home</button>
+ <button class="active"
+  onclick="showSection('home',this)">
+  🏠<br>Home
+ </button>
 
- <button onclick="showSection('movies',this)">🎬<br>Movies</button>
+ <button onclick="showSection('movies',this)">
+  🎬<br>Movies
+ </button>
 
- <button onclick="showSection('music',this)">🎵<br>Music</button>
+ <button onclick="showSection('music',this)">
+  🎵<br>Music
+ </button>
 
- <button onclick="showSection('community',this)">🌍<br>Community</button>
+ <button onclick="showSection('community',this)">
+  🌍<br>Community
+ </button>
 
- <button onclick="showSection('upload',this)">📤<br>Upload</button>
+ <button onclick="showSection('upload',this)">
+  📤<br>Upload
+ </button>
 
- <button onclick="showSection('advertise',this)">📢<br>Advertise</button>
+ <button onclick="showSection('advertise',this)">
+  📢<br>Advertise
+ </button>
 
- <button onclick="showSection('payment',this)">💳<br>Payment</button>
+ <button onclick="showSection('payment',this)">
+  💳<br>Payment
+ </button>
 
- <button onclick="showSection('account',this)">👤<br>Account</button>
+ <button onclick="showSection('account',this)">
+  👤<br>Account
+ </button>
 
 </nav>
 
@@ -649,10 +887,10 @@ import {
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
 
 
-/* CORRECT FIREBASE CONFIGURATION */
+/* FIREBASE CONFIG */
 
 const firebaseConfig = {
- apiKey: "AIzaSyCDvThkZnCJdZCFWLGi2t86S7L-61Wo0fU",
+ apiKey: "AIzaSyCDvThkZnCJdZCFWLG2i86S7L-61Wo0fU",
  authDomain: "storyverse-easy-download.firebaseapp.com",
  projectId: "storyverse-easy-download",
  storageBucket: "storyverse-easy-download.firebasestorage.app",
@@ -661,13 +899,16 @@ const firebaseConfig = {
  measurementId: "G-8DL6LTEECL"
 };
 
-
 const app = initializeApp(firebaseConfig);
+
 const auth = getAuth(app);
+
 const db = getFirestore(app);
+
 const storage = getStorage(app);
 
 let currentUser = null;
+
 let pendingAdId = null;
 
 
@@ -685,15 +926,11 @@ window.showSection = function(id,button){
   b.classList.remove("active");
  });
 
- if(button){
-  button.classList.add("active");
- }else{
-  document.querySelectorAll(".nav button").forEach(b=>{
-   if(b.getAttribute("onclick")?.includes("'"+id+"'")){
-    b.classList.add("active");
-   }
-  });
- }
+ const navButton = button ||
+  [...document.querySelectorAll(".nav button")]
+  .find(b=>b.getAttribute("onclick")?.includes("'"+id+"'"));
+
+ if(navButton) navButton.classList.add("active");
 
  window.scrollTo(0,0);
 
@@ -703,6 +940,25 @@ window.showSection = function(id,button){
 
 };
 
+window.openAccount = function(){
+
+ showSection("account");
+
+ if(currentUser){
+
+  document.getElementById("loggedAccount").scrollIntoView({
+   behavior:"smooth"
+  });
+
+ }else{
+
+  document.getElementById("authForms").scrollIntoView({
+   behavior:"smooth"
+  });
+
+ }
+
+};
 
 function escapeHTML(value=""){
 
@@ -720,19 +976,19 @@ function escapeHTML(value=""){
 
 }
 
-
 function message(text){
- alert(text);
-}
 
+ alert(text);
+
+}
 
 function requireLogin(){
 
  if(!currentUser){
 
-  message("Please register or login first.");
+  message("Please create an account or login first.");
 
-  showSection("account");
+  openAccount();
 
   return false;
 
@@ -741,7 +997,6 @@ function requireLogin(){
  return true;
 
 }
-
 
 async function uploadFile(file,path){
 
@@ -787,16 +1042,17 @@ window.registerUser = async function(){
  try{
 
   const result = await createUserWithEmailAndPassword(
-   auth,
-   email,
-   password
+   auth,email,password
   );
 
   await setDoc(doc(db,"users",result.user.uid),{
 
    uid:result.user.uid,
+
    name:name,
+
    email:email,
+
    createdAt:serverTimestamp()
 
   });
@@ -805,7 +1061,7 @@ window.registerUser = async function(){
 
  }catch(error){
 
-  message("Firebase: "+error.message);
+  message(error.message);
 
  }
 
@@ -832,7 +1088,7 @@ window.loginUser = async function(){
 
  }catch(error){
 
-  message("Firebase: "+error.message);
+  message(error.message);
 
  }
 
@@ -862,9 +1118,13 @@ onAuthStateChanged(auth,async user=>{
 
  const status = document.getElementById("accountStatus");
 
+ const authButton = document.getElementById("authButton");
+
  if(user){
 
   status.textContent = "Logged in";
+
+  authButton.textContent = "My Account";
 
   document.getElementById("authForms").classList.add("hidden");
 
@@ -874,7 +1134,12 @@ onAuthStateChanged(auth,async user=>{
 
   document.getElementById("postLoginNotice").classList.add("hidden");
 
-  document.getElementById("userEmail").textContent = user.email;
+  document.getElementById("uploadLoginNotice").classList.add("hidden");
+
+  document.getElementById("adLoginNotice").classList.add("hidden");
+
+  document.getElementById("userEmail").textContent =
+   "Email: "+(user.email || "");
 
   try{
 
@@ -898,9 +1163,13 @@ onAuthStateChanged(auth,async user=>{
 
   }
 
+  loadPaymentHistory();
+
  }else{
 
   status.textContent = "Not logged in";
+
+  authButton.textContent = "Login / Register";
 
   document.getElementById("authForms").classList.remove("hidden");
 
@@ -909,6 +1178,17 @@ onAuthStateChanged(auth,async user=>{
   document.getElementById("postForm").classList.add("hidden");
 
   document.getElementById("postLoginNotice").classList.remove("hidden");
+
+  document.getElementById("uploadLoginNotice").classList.remove("hidden");
+
+  document.getElementById("adLoginNotice").classList.remove("hidden");
+
+  document.getElementById("userName").textContent = "";
+
+  document.getElementById("userEmail").textContent = "";
+
+  document.getElementById("paymentHistory").innerHTML =
+   '<p class="empty">Login to view your payment records.</p>';
 
  }
 
@@ -919,19 +1199,22 @@ onAuthStateChanged(auth,async user=>{
 
 function movieCard(movie){
 
- const title = movie.trackName || movie.collectionName || "Movie";
+ const title = movie.trackName ||
+  movie.collectionName ||
+  "Movie";
 
  const image = movie.artworkUrl100
   ? movie.artworkUrl100.replace("100x100","400x400")
   : "";
 
- const description =
-  movie.longDescription ||
+ const description = movie.longDescription ||
   movie.shortDescription ||
   movie.primaryGenreName ||
   "Movie information";
 
  const link = movie.trackViewUrl || "";
+
+ const preview = movie.previewUrl || "";
 
  return `
  <div class="card media-card">
@@ -944,8 +1227,14 @@ function movieCard(movie){
 
   <p>${escapeHTML(description.slice(0,110))}</p>
 
+  ${preview ? `
+   <audio controls preload="none"
+    src="${escapeHTML(preview)}"></audio>
+  ` : ""}
+
   ${link ? `
-   <a href="${escapeHTML(link)}" target="_blank" rel="noopener">
+   <a href="${escapeHTML(link)}"
+    target="_blank" rel="noopener noreferrer">
     <button class="green">View Movie</button>
    </a>
   ` : ""}
@@ -998,7 +1287,8 @@ window.searchMovies = async function(){
 
   if(!results.length){
 
-   box.innerHTML = '<div class="empty">No movies found. Try another title.</div>';
+   box.innerHTML =
+    '<div class="empty">No movies found. Try another title.</div>';
 
    return;
 
@@ -1008,7 +1298,8 @@ window.searchMovies = async function(){
 
  }catch(error){
 
-  box.innerHTML = '<div class="empty">Could not load movies. Please try again.</div>';
+  box.innerHTML =
+   '<div class="empty">Could not load movies. Please try again.</div>';
 
   console.error(error);
 
@@ -1021,7 +1312,8 @@ window.loadMovies = async function(){
 
  const box = document.getElementById("movieResults");
 
- box.innerHTML = '<div class="empty">Discovering movies...</div>';
+ box.innerHTML =
+  '<div class="empty">Discovering movies...</div>';
 
  try{
 
@@ -1047,7 +1339,8 @@ window.loadMovies = async function(){
 
  }catch(error){
 
-  box.innerHTML = '<div class="empty">Movie service is temporarily unavailable.</div>';
+  box.innerHTML =
+   '<div class="empty">Movie service is temporarily unavailable.</div>';
 
   console.error(error);
 
@@ -1084,11 +1377,13 @@ function musicCard(song){
   <p>${escapeHTML(artist)}</p>
 
   ${preview ? `
-   <audio controls preload="none" src="${escapeHTML(preview)}"></audio>
+   <audio controls preload="none"
+    src="${escapeHTML(preview)}"></audio>
   ` : "<p>No preview available</p>"}
 
   ${link ? `
-   <a href="${escapeHTML(link)}" target="_blank" rel="noopener">
+   <a href="${escapeHTML(link)}"
+    target="_blank" rel="noopener noreferrer">
     <button class="green">Open Apple Music</button>
    </a>
   ` : ""}
@@ -1145,7 +1440,8 @@ window.searchMusic = async function(){
 
  }catch(error){
 
-  box.innerHTML = '<div class="empty">Could not load music. Try again.</div>';
+  box.innerHTML =
+   '<div class="empty">Could not load music. Try again.</div>';
 
   console.error(error);
 
@@ -1158,7 +1454,8 @@ window.loadMusic = async function(){
 
  const box = document.getElementById("musicResults");
 
- box.innerHTML = '<div class="empty">Discovering music...</div>';
+ box.innerHTML =
+  '<div class="empty">Discovering music...</div>';
 
  try{
 
@@ -1184,7 +1481,8 @@ window.loadMusic = async function(){
 
  }catch(error){
 
-  box.innerHTML = '<div class="empty">Music service is temporarily unavailable.</div>';
+  box.innerHTML =
+   '<div class="empty">Music service is temporarily unavailable.</div>';
 
   console.error(error);
 
@@ -1231,11 +1529,17 @@ window.createPost = async function(){
   await addDoc(collection(db,"posts"),{
 
    uid:currentUser.uid,
+
    email:currentUser.email,
+
    text:text,
+
    mediaURL:mediaURL,
+
    mediaType:mediaType,
+
    status:"published",
+
    createdAt:serverTimestamp()
 
   });
@@ -1261,7 +1565,8 @@ window.loadPosts = async function(){
 
  const box = document.getElementById("postsList");
 
- box.innerHTML = '<div class="empty">Loading posts...</div>';
+ box.innerHTML =
+  '<div class="empty">Loading posts...</div>';
 
  try{
 
@@ -1274,7 +1579,8 @@ window.loadPosts = async function(){
 
   if(snapshot.empty){
 
-   box.innerHTML = '<div class="empty">No posts yet. Be the first to post!</div>';
+   box.innerHTML =
+    '<div class="empty">No posts yet. Be the first to post!</div>';
 
    return;
 
@@ -1288,17 +1594,15 @@ window.loadPosts = async function(){
 
    if(post.mediaURL && post.mediaType==="image"){
 
-    media = `
-     <img src="${escapeHTML(post.mediaURL)}" alt="Post image">
-    `;
+    media =
+     `<img src="${escapeHTML(post.mediaURL)}" alt="Post image">`;
 
    }
 
    if(post.mediaURL && post.mediaType==="video"){
 
-    media = `
-     <video controls src="${escapeHTML(post.mediaURL)}"></video>
-    `;
+    media =
+     `<video controls src="${escapeHTML(post.mediaURL)}"></video>`;
 
    }
 
@@ -1318,7 +1622,8 @@ window.loadPosts = async function(){
 
  }catch(error){
 
-  box.innerHTML = '<div class="empty">Unable to load posts.</div>';
+  box.innerHTML =
+   '<div class="empty">Unable to load posts.</div>';
 
   console.error(error);
 
@@ -1339,13 +1644,15 @@ window.submitContent = async function(){
 
  const artist = document.getElementById("contentArtist").value.trim();
 
- const description = document.getElementById("contentDescription").value.trim();
+ const description =
+  document.getElementById("contentDescription").value.trim();
 
  const file = document.getElementById("contentFile").files[0];
 
  const cover = document.getElementById("contentCover").files[0];
 
- const confirmed = document.getElementById("rightsConfirm").checked;
+ const confirmed =
+  document.getElementById("rightsConfirm").checked;
 
  if(!title || !file){
 
@@ -1355,7 +1662,9 @@ window.submitContent = async function(){
 
  if(!confirmed){
 
-  return message("Please confirm that you own or have permission to distribute this content.");
+  return message(
+   "Please confirm that you own or have permission to distribute this content."
+  );
 
  }
 
@@ -1382,24 +1691,39 @@ window.submitContent = async function(){
   await addDoc(collection(db,"submissions"),{
 
    uid:currentUser.uid,
+
    email:currentUser.email,
+
    type:type,
+
    title:title,
+
    artist:artist,
+
    description:description,
+
    fileURL:fileURL,
+
    coverURL:coverURL,
+
    originalFileName:file.name,
+
    status:"pending",
+
    createdAt:serverTimestamp()
 
   });
 
   document.getElementById("contentTitle").value = "";
+
   document.getElementById("contentArtist").value = "";
+
   document.getElementById("contentDescription").value = "";
+
   document.getElementById("contentFile").value = "";
+
   document.getElementById("contentCover").value = "";
+
   document.getElementById("rightsConfirm").checked = false;
 
   message("Your content has been submitted for admin approval.");
@@ -1421,7 +1745,8 @@ window.submitAd = async function(){
 
  const name = document.getElementById("adName").value.trim();
 
- const description = document.getElementById("adDescription").value.trim();
+ const description =
+  document.getElementById("adDescription").value.trim();
 
  const link = document.getElementById("adLink").value.trim();
 
@@ -1429,45 +1754,65 @@ window.submitAd = async function(){
 
  const packageName = select.value;
 
- const amount = Number(select.selectedOptions[0].dataset.amount);
+ const amount = Number(
+  select.selectedOptions[0].dataset.amount
+ );
 
  if(!name || !description){
 
-  return message("Enter your advertisement name and description.");
+  return message(
+   "Enter your advertisement name and description."
+  );
 
  }
 
  if(link && !/^https?:\/\//i.test(link)){
 
-  return message("Enter a valid link beginning with https:// or http://");
+  return message(
+   "Enter a valid link beginning with https:// or http://"
+  );
 
  }
 
  try{
 
-  const result = await addDoc(collection(db,"advertisements"),{
+  const result = await addDoc(
+   collection(db,"advertisements"),
+   {
 
-   uid:currentUser.uid,
-   email:currentUser.email,
-   name:name,
-   description:description,
-   link:link,
-   package:packageName,
-   amount:amount,
-   status:"awaiting_payment",
-   createdAt:serverTimestamp()
+    uid:currentUser.uid,
 
-  });
+    email:currentUser.email,
+
+    name:name,
+
+    description:description,
+
+    link:link,
+
+    package:packageName,
+
+    amount:amount,
+
+    status:"awaiting_payment",
+
+    createdAt:serverTimestamp()
+
+   }
+  );
 
   pendingAdId = result.id;
 
-  document.getElementById("paymentService").value = "Advertisement";
+  document.getElementById("paymentService").value =
+   "Advertisement";
 
   document.getElementById("paymentAmount").value = amount;
 
   showSection("payment");
 
-  message("Advertisement submitted. Please pay and upload your payment proof.");
+  message(
+   "Advertisement submitted. Please pay and upload your payment proof."
+  );
 
  }catch(error){
 
@@ -1501,17 +1846,29 @@ window.submitPayment = async function(){
 
  if(!requireLogin()) return;
 
- const service = document.getElementById("paymentService").value;
+ const service =
+  document.getElementById("paymentService").value;
 
- const amount = Number(document.getElementById("paymentAmount").value);
+ const amount =
+  Number(document.getElementById("paymentAmount").value);
 
- const reference = document.getElementById("paymentReference").value.trim();
+ const reference =
+  document.getElementById("paymentReference").value.trim();
 
- const file = document.getElementById("paymentFile").files[0];
+ const file =
+  document.getElementById("paymentFile").files[0];
 
  if(!amount || amount<=0 || !file){
 
-  return message("Enter the amount and upload your payment screenshot.");
+  return message(
+   "Enter the amount and upload your payment screenshot."
+  );
+
+ }
+
+ if(!file.type.startsWith("image/")){
+
+  return message("Please upload an image of your payment proof.");
 
  }
 
@@ -1527,13 +1884,22 @@ window.submitPayment = async function(){
   await addDoc(collection(db,"payments"),{
 
    uid:currentUser.uid,
+
    email:currentUser.email,
+
    service:service,
+
    amount:amount,
+
    reference:reference,
+
    proofURL:proofURL,
-   advertisementId:service==="Advertisement" ? pendingAdId : null,
+
+   advertisementId:
+    service==="Advertisement" ? pendingAdId : null,
+
    status:"pending",
+
    createdAt:serverTimestamp()
 
   });
@@ -1546,7 +1912,9 @@ window.submitPayment = async function(){
 
   pendingAdId = null;
 
-  message("Payment proof submitted. Admin will verify your payment.");
+  message(
+   "Payment proof submitted. Admin will verify your payment."
+  );
 
   loadPaymentHistory();
 
@@ -1561,11 +1929,19 @@ window.submitPayment = async function(){
 
 window.loadPaymentHistory = async function(){
 
- if(!currentUser) return;
-
  const box = document.getElementById("paymentHistory");
 
- box.innerHTML = '<p>Loading payment records...</p>';
+ if(!currentUser){
+
+  box.innerHTML =
+   '<p class="empty">Login to view your payment records.</p>';
+
+  return;
+
+ }
+
+ box.innerHTML =
+  '<p>Loading payment records...</p>';
 
  try{
 
@@ -1578,7 +1954,8 @@ window.loadPaymentHistory = async function(){
 
   if(snapshot.empty){
 
-   box.innerHTML = '<p class="empty">No payment records yet.</p>';
+   box.innerHTML =
+    '<p class="empty">No payment records yet.</p>';
 
    return;
 
@@ -1606,7 +1983,9 @@ window.loadPaymentHistory = async function(){
 
     <p>Reference: ${escapeHTML(item.reference || "Not supplied")}</p>
 
-    <span class="status">${escapeHTML(item.status || "pending")}</span>
+    <span class="status">
+     ${escapeHTML(item.status || "pending")}
+    </span>
 
    </div>
 
@@ -1614,7 +1993,8 @@ window.loadPaymentHistory = async function(){
 
  }catch(error){
 
-  box.innerHTML = '<p>Unable to load payment records.</p>';
+  box.innerHTML =
+   '<p>Unable to load payment records.</p>';
 
   console.error(error);
 
@@ -1661,7 +2041,9 @@ async function loadHome(){
 /* START WEBSITE */
 
 loadHome();
+
 loadMovies();
+
 loadMusic();
 
 </script>
