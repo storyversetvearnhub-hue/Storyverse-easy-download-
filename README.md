@@ -28,7 +28,7 @@
 body{
  background:var(--bg);
  color:var(--white);
- padding-bottom:80px;
+ padding-bottom:85px;
 }
 
 header{
@@ -37,7 +37,6 @@ header{
  display:flex;
  align-items:center;
  justify-content:space-between;
- gap:10px;
  position:sticky;
  top:0;
  z-index:10;
@@ -58,25 +57,10 @@ button{
  cursor:pointer;
 }
 
-.primary{
- background:var(--primary);
- color:white;
-}
-
-.green{
- background:var(--green);
- color:#06150d;
-}
-
-.danger{
- background:var(--red);
- color:white;
-}
-
-.secondary{
- background:var(--card2);
- color:white;
-}
+.primary{background:var(--primary);color:white}
+.green{background:var(--green);color:#06150d}
+.danger{background:var(--red);color:white}
+.secondary{background:var(--card2);color:white}
 
 input,textarea,select{
  width:100%;
@@ -94,6 +78,10 @@ textarea{
  resize:vertical;
 }
 
+input[type="checkbox"]{
+ width:auto;
+}
+
 .container{
  width:100%;
  max-width:1100px;
@@ -101,22 +89,15 @@ textarea{
  padding:15px;
 }
 
-.section{
- display:none;
-}
-
-.section.active{
- display:block;
-}
+.section{display:none}
+.section.active{display:block}
 
 h2{
  margin:15px 0;
  font-size:21px;
 }
 
-h3{
- margin-bottom:8px;
-}
+h3{margin-bottom:8px}
 
 p{
  color:var(--muted);
@@ -166,9 +147,7 @@ p{
  margin:9px 0 5px;
 }
 
-.media-card p{
- font-size:12px;
-}
+.media-card p{font-size:12px}
 
 .media-card button{
  width:100%;
@@ -189,21 +168,21 @@ audio{
  background:#111c2e;
  display:flex;
  justify-content:space-around;
+ overflow-x:auto;
  padding:9px 3px;
  z-index:20;
  border-top:1px solid #34445c;
 }
 
 .nav button{
+ flex:0 0 auto;
  background:transparent;
  color:#b9c5d8;
  padding:8px 5px;
  font-size:11px;
 }
 
-.nav button.active{
- color:var(--green);
-}
+.nav button.active{color:var(--green)}
 
 .form-box{
  background:var(--card);
@@ -236,9 +215,7 @@ audio{
  border-radius:9px;
 }
 
-.hidden{
- display:none!important;
-}
+.hidden{display:none!important}
 
 .empty{
  text-align:center;
@@ -255,11 +232,7 @@ audio{
  font-size:13px;
 }
 
-hr{
- border:0;
- border-top:1px solid #34445c;
- margin:15px 0;
-}
+a{text-decoration:none}
 
 @media(min-width:700px){
  .grid{
@@ -417,7 +390,7 @@ hr{
   <input type="file" id="contentCover" accept="image/*">
 
   <label>
-   <input type="checkbox" id="rightsConfirm" style="width:auto">
+   <input type="checkbox" id="rightsConfirm">
    I own this content or have permission to distribute it.
   </label>
 
@@ -552,7 +525,7 @@ hr{
   <input id="paymentReference" placeholder="Enter transaction reference">
 
   <label>Upload Payment Screenshot</label>
-  <input id="paymentFile" type="file" accept="image/*">
+  <input type="file" id="paymentFile" accept="image/*">
 
   <button class="green" onclick="submitPayment()">Submit Payment Proof</button>
 
@@ -676,28 +649,25 @@ import {
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
 
 
-/* FIREBASE CONFIG */
+/* CORRECT FIREBASE CONFIGURATION */
 
 const firebaseConfig = {
- apiKey: "AIzaSyCDvThkZnCJdZCFWLG2i86S7L-61Wo0fU",
+ apiKey: "AIzaSyCDvThkZnCJdZCFWLGi2t86S7L-61Wo0fU",
  authDomain: "storyverse-easy-download.firebaseapp.com",
  projectId: "storyverse-easy-download",
  storageBucket: "storyverse-easy-download.firebasestorage.app",
  messagingSenderId: "24987930547",
- appId: "1:9f3e65df30f333f06b45c6",
+ appId: "1:24987930547:web:9f3e65df30f333f06b45c6",
  measurementId: "G-8DL6LTEECL"
 };
 
+
 const app = initializeApp(firebaseConfig);
-
 const auth = getAuth(app);
-
 const db = getFirestore(app);
-
 const storage = getStorage(app);
 
 let currentUser = null;
-
 let pendingAdId = null;
 
 
@@ -715,7 +685,15 @@ window.showSection = function(id,button){
   b.classList.remove("active");
  });
 
- if(button) button.classList.add("active");
+ if(button){
+  button.classList.add("active");
+ }else{
+  document.querySelectorAll(".nav button").forEach(b=>{
+   if(b.getAttribute("onclick")?.includes("'"+id+"'")){
+    b.classList.add("active");
+   }
+  });
+ }
 
  window.scrollTo(0,0);
 
@@ -725,9 +703,11 @@ window.showSection = function(id,button){
 
 };
 
+
 function escapeHTML(value=""){
 
  return String(value).replace(/[&<>"']/g,function(char){
+
   return {
    "&":"&amp;",
    "<":"&lt;",
@@ -735,34 +715,42 @@ function escapeHTML(value=""){
    '"':"&quot;",
    "'":"&#039;"
   }[char];
+
  });
 
 }
 
+
 function message(text){
-
  alert(text);
-
 }
+
 
 function requireLogin(){
 
  if(!currentUser){
+
   message("Please register or login first.");
+
   showSection("account");
+
   return false;
+
  }
 
  return true;
 
 }
 
+
 async function uploadFile(file,path){
 
  if(!file) return "";
 
  if(file.size > 100 * 1024 * 1024){
+
   throw new Error("File is too large. Maximum allowed size is 100MB.");
+
  }
 
  const fileRef = ref(storage,path);
@@ -785,29 +773,39 @@ window.registerUser = async function(){
  const password = document.getElementById("registerPassword").value;
 
  if(!name || !email || !password){
+
   return message("Please complete all registration fields.");
+
  }
 
  if(password.length < 6){
+
   return message("Password must contain at least 6 characters.");
+
  }
 
  try{
 
-  const result = await createUserWithEmailAndPassword(auth,email,password);
+  const result = await createUserWithEmailAndPassword(
+   auth,
+   email,
+   password
+  );
 
   await setDoc(doc(db,"users",result.user.uid),{
+
    uid:result.user.uid,
    name:name,
    email:email,
    createdAt:serverTimestamp()
+
   });
 
   message("Registration successful!");
 
  }catch(error){
 
-  message(error.message);
+  message("Firebase: "+error.message);
 
  }
 
@@ -821,7 +819,9 @@ window.loginUser = async function(){
  const password = document.getElementById("loginPassword").value;
 
  if(!email || !password){
+
   return message("Enter your email and password.");
+
  }
 
  try{
@@ -832,7 +832,7 @@ window.loginUser = async function(){
 
  }catch(error){
 
-  message(error.message);
+  message("Firebase: "+error.message);
 
  }
 
@@ -878,14 +878,17 @@ onAuthStateChanged(auth,async user=>{
 
   try{
 
-   const snapshot = await getDocs(
-    query(collection(db,"users"),where("uid","==",user.uid))
+   const userDoc = await getDocs(
+    query(
+     collection(db,"users"),
+     where("uid","==",user.uid)
+    )
    );
 
-   if(!snapshot.empty){
+   if(!userDoc.empty){
 
     document.getElementById("userName").textContent =
-     "Name: " + (snapshot.docs[0].data().name || "User");
+     "Name: "+(userDoc.docs[0].data().name || "User");
 
    }
 
@@ -912,7 +915,7 @@ onAuthStateChanged(auth,async user=>{
 });
 
 
-/* MOVIE DISCOVERY - NO API KEY */
+/* MOVIE DISCOVERY */
 
 function movieCard(movie){
 
@@ -922,28 +925,24 @@ function movieCard(movie){
   ? movie.artworkUrl100.replace("100x100","400x400")
   : "";
 
- const description = movie.longDescription ||
+ const description =
+  movie.longDescription ||
   movie.shortDescription ||
   movie.primaryGenreName ||
   "Movie information";
 
  const link = movie.trackViewUrl || "";
 
- const preview = movie.previewUrl || "";
-
  return `
  <div class="card media-card">
 
-  <img src="${escapeHTML(image)}" alt="${escapeHTML(title)}"
+  <img src="${escapeHTML(image)}"
+   alt="${escapeHTML(title)}"
    onerror="this.style.display='none'">
 
   <h3>${escapeHTML(title)}</h3>
 
   <p>${escapeHTML(description.slice(0,110))}</p>
-
-  ${preview ? `
-   <audio controls preload="none" src="${escapeHTML(preview)}"></audio>
-  ` : ""}
 
   ${link ? `
    <a href="${escapeHTML(link)}" target="_blank" rel="noopener">
@@ -966,7 +965,11 @@ async function getMovieResults(term){
 
  const response = await fetch(url);
 
- if(!response.ok) throw new Error("Movie service unavailable.");
+ if(!response.ok){
+
+  throw new Error("Movie service unavailable.");
+
+ }
 
  const data = await response.json();
 
@@ -979,7 +982,11 @@ window.searchMovies = async function(){
 
  const term = document.getElementById("movieSearch").value.trim();
 
- if(!term) return message("Enter a movie title.");
+ if(!term){
+
+  return message("Enter a movie title.");
+
+ }
 
  const box = document.getElementById("movieResults");
 
@@ -990,8 +997,11 @@ window.searchMovies = async function(){
   const results = await getMovieResults(term);
 
   if(!results.length){
+
    box.innerHTML = '<div class="empty">No movies found. Try another title.</div>';
+
    return;
+
   }
 
   box.innerHTML = results.map(movieCard).join("");
@@ -1015,7 +1025,11 @@ window.loadMovies = async function(){
 
  try{
 
-  const terms = ["action movies","comedy movies","Nollywood movies"];
+  const terms = [
+   "action movies",
+   "comedy movies",
+   "Nollywood movies"
+  ];
 
   const lists = await Promise.all(
    terms.map(term=>getMovieResults(term))
@@ -1042,7 +1056,7 @@ window.loadMovies = async function(){
 };
 
 
-/* MUSIC DISCOVERY - NO API KEY */
+/* MUSIC DISCOVERY */
 
 function musicCard(song){
 
@@ -1061,7 +1075,8 @@ function musicCard(song){
  return `
  <div class="card media-card">
 
-  <img src="${escapeHTML(image)}" alt="${escapeHTML(title)}"
+  <img src="${escapeHTML(image)}"
+   alt="${escapeHTML(title)}"
    onerror="this.style.display='none'">
 
   <h3>${escapeHTML(title)}</h3>
@@ -1093,7 +1108,11 @@ async function getMusicResults(term){
 
  const response = await fetch(url);
 
- if(!response.ok) throw new Error("Music service unavailable.");
+ if(!response.ok){
+
+  throw new Error("Music service unavailable.");
+
+ }
 
  const data = await response.json();
 
@@ -1106,7 +1125,11 @@ window.searchMusic = async function(){
 
  const term = document.getElementById("musicSearch").value.trim();
 
- if(!term) return message("Enter a song or artist name.");
+ if(!term){
+
+  return message("Enter a song or artist name.");
+
+ }
 
  const box = document.getElementById("musicResults");
 
@@ -1139,7 +1162,11 @@ window.loadMusic = async function(){
 
  try{
 
-  const terms = ["Afrobeats","Nigerian music","Gospel music"];
+  const terms = [
+   "Afrobeats",
+   "Nigerian music",
+   "Gospel music"
+  ];
 
   const lists = await Promise.all(
    terms.map(term=>getMusicResults(term))
@@ -1177,7 +1204,9 @@ window.createPost = async function(){
  const file = document.getElementById("postFile").files[0];
 
  if(!text && !file){
+
   return message("Write something or attach a file.");
+
  }
 
  try{
@@ -1193,24 +1222,20 @@ window.createPost = async function(){
     "posts/"+currentUser.uid+"/"+Date.now()+"_"+file.name
    );
 
-   mediaType = file.type.startsWith("video/") ? "video" : "image";
+   mediaType = file.type.startsWith("video/")
+    ? "video"
+    : "image";
 
   }
 
   await addDoc(collection(db,"posts"),{
 
    uid:currentUser.uid,
-
    email:currentUser.email,
-
    text:text,
-
    mediaURL:mediaURL,
-
    mediaType:mediaType,
-
    status:"published",
-
    createdAt:serverTimestamp()
 
   });
@@ -1241,7 +1266,10 @@ window.loadPosts = async function(){
  try{
 
   const snapshot = await getDocs(
-   query(collection(db,"posts"),orderBy("createdAt","desc"))
+   query(
+    collection(db,"posts"),
+    orderBy("createdAt","desc")
+   )
   );
 
   if(snapshot.empty){
@@ -1260,13 +1288,17 @@ window.loadPosts = async function(){
 
    if(post.mediaURL && post.mediaType==="image"){
 
-    media = `<img src="${escapeHTML(post.mediaURL)}" alt="Post image">`;
+    media = `
+     <img src="${escapeHTML(post.mediaURL)}" alt="Post image">
+    `;
 
    }
 
    if(post.mediaURL && post.mediaType==="video"){
 
-    media = `<video controls src="${escapeHTML(post.mediaURL)}"></video>`;
+    media = `
+     <video controls src="${escapeHTML(post.mediaURL)}"></video>
+    `;
 
    }
 
@@ -1316,11 +1348,15 @@ window.submitContent = async function(){
  const confirmed = document.getElementById("rightsConfirm").checked;
 
  if(!title || !file){
+
   return message("Enter a title and choose a content file.");
+
  }
 
  if(!confirmed){
+
   return message("Please confirm that you own or have permission to distribute this content.");
+
  }
 
  try{
@@ -1346,39 +1382,24 @@ window.submitContent = async function(){
   await addDoc(collection(db,"submissions"),{
 
    uid:currentUser.uid,
-
    email:currentUser.email,
-
    type:type,
-
    title:title,
-
    artist:artist,
-
    description:description,
-
    fileURL:fileURL,
-
    coverURL:coverURL,
-
    originalFileName:file.name,
-
    status:"pending",
-
    createdAt:serverTimestamp()
 
   });
 
   document.getElementById("contentTitle").value = "";
-
   document.getElementById("contentArtist").value = "";
-
   document.getElementById("contentDescription").value = "";
-
   document.getElementById("contentFile").value = "";
-
   document.getElementById("contentCover").value = "";
-
   document.getElementById("rightsConfirm").checked = false;
 
   message("Your content has been submitted for admin approval.");
@@ -1411,11 +1432,15 @@ window.submitAd = async function(){
  const amount = Number(select.selectedOptions[0].dataset.amount);
 
  if(!name || !description){
+
   return message("Enter your advertisement name and description.");
+
  }
 
  if(link && !/^https?:\/\//i.test(link)){
+
   return message("Enter a valid link beginning with https:// or http://");
+
  }
 
  try{
@@ -1423,21 +1448,13 @@ window.submitAd = async function(){
   const result = await addDoc(collection(db,"advertisements"),{
 
    uid:currentUser.uid,
-
    email:currentUser.email,
-
    name:name,
-
    description:description,
-
    link:link,
-
    package:packageName,
-
    amount:amount,
-
    status:"awaiting_payment",
-
    createdAt:serverTimestamp()
 
   });
@@ -1493,7 +1510,9 @@ window.submitPayment = async function(){
  const file = document.getElementById("paymentFile").files[0];
 
  if(!amount || amount<=0 || !file){
+
   return message("Enter the amount and upload your payment screenshot.");
+
  }
 
  try{
@@ -1508,21 +1527,13 @@ window.submitPayment = async function(){
   await addDoc(collection(db,"payments"),{
 
    uid:currentUser.uid,
-
    email:currentUser.email,
-
    service:service,
-
    amount:amount,
-
    reference:reference,
-
    proofURL:proofURL,
-
    advertisementId:service==="Advertisement" ? pendingAdId : null,
-
    status:"pending",
-
    createdAt:serverTimestamp()
 
   });
@@ -1647,12 +1658,10 @@ async function loadHome(){
 }
 
 
-/* START */
+/* START WEBSITE */
 
 loadHome();
-
 loadMovies();
-
 loadMusic();
 
 </script>
