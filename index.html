@@ -2,204 +2,339 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101827">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#081321">
 <title>StoryVerse Easy Download</title>
 
 <style>
 :root {
-  --bg:#0b1220;
-  --card:#151f30;
-  --card2:#1c293d;
-  --primary:#19c784;
-  --primary-dark:#0fa56a;
-  --text:#f5f7fb;
-  --muted:#aab5c5;
-  --border:#29374d;
+  --bg:#081321;
+  --card:#111f31;
+  --card2:#192a40;
+  --primary:#19d394;
+  --primary-dark:#0da875;
+  --text:#f5f8fc;
+  --muted:#9eafc3;
+  --border:#263951;
   --danger:#ff5c6c;
   --yellow:#ffcc55;
+  --shadow:0 8px 25px rgba(0,0,0,.18);
 }
+
 *{box-sizing:border-box;margin:0;padding:0}
+
+html{scroll-behavior:smooth}
+
 body{
   background:var(--bg);
   color:var(--text);
   font-family:Arial,sans-serif;
-  padding-bottom:85px;
+  padding-bottom:95px;
+  -webkit-tap-highlight-color:transparent;
 }
+
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
+button:disabled{opacity:.6;cursor:not-allowed}
+a{color:var(--primary);text-decoration:none}
+
 header{
-  background:#101a2a;
-  padding:17px;
+  background:rgba(12,25,41,.97);
+  padding:15px 16px;
   border-bottom:1px solid var(--border);
   position:sticky;
   top:0;
-  z-index:10;
+  z-index:30;
+  backdrop-filter:blur(12px);
 }
+
 .header-inner{
-  max-width:480px;
+  max-width:900px;
   margin:auto;
   display:flex;
   justify-content:space-between;
   align-items:center;
+  gap:10px;
 }
-.logo{font-size:19px;font-weight:bold}
+
+.logo{
+  font-size:19px;
+  font-weight:bold;
+  letter-spacing:-.5px;
+}
+
 .logo span{color:var(--primary)}
-.small-user{font-size:12px;color:var(--muted)}
+
+.small-user{
+  font-size:12px;
+  color:var(--muted);
+  max-width:120px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
 .container{
   width:100%;
-  max-width:480px;
+  max-width:900px;
   margin:auto;
   padding:15px;
 }
+
 .panel{
-  background:var(--card);
+  background:linear-gradient(145deg,#14243a,#101d2e);
   border:1px solid var(--border);
-  padding:16px;
-  border-radius:15px;
+  padding:17px;
+  border-radius:17px;
   margin-bottom:15px;
+  box-shadow:var(--shadow);
 }
-h2{font-size:19px;margin-bottom:13px}
-h3{font-size:16px;margin-bottom:8px}
-p{line-height:1.5}
+
+h2{font-size:20px;margin-bottom:12px}
+h3{font-size:16px;margin-bottom:7px}
+p{line-height:1.55}
 .muted{color:var(--muted);font-size:13px}
 .hidden{display:none!important}
-.field{margin-bottom:13px}
+
+.field{margin-bottom:14px}
+
 label{
   display:block;
   font-size:13px;
   margin-bottom:7px;
   color:var(--muted);
 }
+
 input,select,textarea{
   width:100%;
-  padding:13px;
-  border-radius:9px;
+  padding:14px;
+  border-radius:11px;
   border:1px solid var(--border);
-  background:#0d1727;
+  background:#0b1727;
   color:white;
   outline:none;
+  min-height:46px;
 }
-textarea{min-height:90px;resize:vertical}
-input:focus,select:focus,textarea:focus{border-color:var(--primary)}
+
+textarea{min-height:100px;resize:vertical}
+
+input:focus,select:focus,textarea:focus{
+  border-color:var(--primary);
+  box-shadow:0 0 0 2px rgba(25,211,148,.12);
+}
+
+input[type="checkbox"]{
+  width:17px;
+  min-height:17px;
+  height:17px;
+  vertical-align:middle;
+}
+
 .btn{
   border:0;
-  border-radius:9px;
-  padding:13px 15px;
+  border-radius:11px;
+  padding:14px 15px;
   background:var(--primary);
-  color:#071b13;
+  color:#061c14;
   font-weight:bold;
   width:100%;
+  transition:.2s;
 }
-.btn:disabled{opacity:.6;cursor:not-allowed}
+
 .btn:active{transform:scale(.98)}
+
 .btn.secondary{
   background:var(--card2);
   color:white;
   border:1px solid var(--border);
 }
+
 .btn.danger{background:var(--danger);color:white}
 .btn.yellow{background:var(--yellow);color:#241900}
-.btn.small{width:auto;padding:9px 12px;font-size:12px}
-.btn-row{display:flex;gap:8px;margin-top:10px}
+
+.btn.small{
+  width:auto;
+  padding:9px 12px;
+  font-size:12px;
+}
+
+.btn-row{
+  display:flex;
+  gap:9px;
+  margin-top:12px;
+}
+
 .btn-row .btn{flex:1}
+
 .notice{
-  padding:12px;
-  border-radius:9px;
+  padding:13px;
+  border-radius:11px;
   background:#123b2c;
   color:#8ff5c5;
   font-size:13px;
-  margin-bottom:12px;
+  margin-bottom:13px;
   overflow-wrap:anywhere;
 }
+
 .notice.error{background:#421d29;color:#ffb2bd}
+
 .hero{
-  background:linear-gradient(135deg,#123c32,#172b46);
-  border-radius:16px;
-  padding:22px 17px;
+  background:
+    radial-gradient(circle at top right,rgba(25,211,148,.22),transparent 45%),
+    linear-gradient(135deg,#123c32,#142b48);
+  border:1px solid #235342;
+  border-radius:19px;
+  padding:23px 18px;
   margin-bottom:16px;
+  box-shadow:var(--shadow);
 }
-.hero h2{font-size:24px}
+
+.hero h2{font-size:25px;line-height:1.3}
 .hero span{color:var(--primary)}
+
 .stats{
   display:grid;
   grid-template-columns:repeat(2,1fr);
   gap:10px;
-  margin-top:15px;
+  margin-top:16px;
 }
+
 .stat{
-  background:#0e1b2b;
+  background:#0b1929;
   border:1px solid var(--border);
-  border-radius:10px;
+  border-radius:12px;
   padding:13px;
+  min-width:0;
 }
-.stat strong{display:block;font-size:19px;color:var(--primary)}
-.stat small{color:var(--muted)}
+
+.stat strong{
+  display:block;
+  font-size:18px;
+  color:var(--primary);
+  overflow-wrap:anywhere;
+}
+
+.stat small{color:var(--muted);font-size:11px}
+
 .tabs{
   display:flex;
   gap:8px;
   overflow-x:auto;
-  padding-bottom:5px;
-  margin-bottom:14px;
+  padding:3px 1px 7px;
+  margin-bottom:12px;
+  scrollbar-width:none;
 }
+
+.tabs::-webkit-scrollbar{display:none}
+
 .tabs button{
   flex-shrink:0;
   border:1px solid var(--border);
   background:var(--card2);
   color:white;
-  padding:10px 13px;
-  border-radius:20px;
+  padding:10px 14px;
+  border-radius:22px;
   font-size:12px;
 }
+
 .tabs button.active{
   background:var(--primary);
   color:#062015;
   border-color:var(--primary);
   font-weight:bold;
 }
+
+/* ENTERTAINMENT GRID */
+
+.media-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  margin-bottom:15px;
+}
+
 .media-card{
   background:var(--card);
   border:1px solid var(--border);
-  padding:11px;
-  border-radius:12px;
-  display:flex;
-  gap:12px;
-  margin-bottom:11px;
+  border-radius:13px;
+  overflow:hidden;
+  min-width:0;
+  box-shadow:var(--shadow);
 }
+
 .media-card img{
-  width:105px;
-  height:135px;
+  display:block;
+  width:100%;
+  aspect-ratio:2/3;
+  height:auto;
   object-fit:cover;
-  border-radius:8px;
   background:#253248;
 }
-.media-info{flex:1;min-width:0}
-.media-info h3{font-size:14px;line-height:1.4}
-.media-info p{font-size:12px;color:var(--muted);margin:5px 0}
+
+.media-info{padding:11px;min-width:0}
+
+.media-info h3{
+  font-size:13px;
+  line-height:1.4;
+  overflow-wrap:anywhere;
+}
+
+.media-info p{
+  font-size:11px;
+  color:var(--muted);
+  margin:5px 0;
+  overflow-wrap:anywhere;
+}
+
 .media-info a{
   display:inline-block;
-  margin-top:7px;
+  margin-top:8px;
   color:var(--primary);
-  font-size:12px;
+  font-size:11px;
+  font-weight:bold;
 }
-.media-info audio{width:100%;margin-top:8px}
+
+.media-info audio{
+  width:100%;
+  height:36px;
+  margin-top:8px;
+}
+
+.section-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin:17px 0 12px;
+}
+
+.section-heading h2{margin:0}
+
 .post{
   border:1px solid var(--border);
-  background:#101a29;
-  padding:13px;
-  border-radius:12px;
+  background:#101d2e;
+  padding:14px;
+  border-radius:13px;
   margin-bottom:12px;
 }
+
 .post img,.post video{
   width:100%;
   max-height:300px;
   object-fit:contain;
-  border-radius:9px;
+  border-radius:10px;
   margin-top:10px;
   background:#05090f;
 }
+
 .post video{max-height:350px}
-.post-meta{font-size:12px;color:var(--muted);margin-bottom:8px}
+
+.post-meta{
+  font-size:12px;
+  color:var(--muted);
+  margin-bottom:9px;
+}
+
 .badge{
   display:inline-block;
   padding:5px 9px;
@@ -207,19 +342,23 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary)}
   font-size:11px;
   background:#3c3420;
   color:var(--yellow);
+  margin-top:7px;
 }
+
 .bottom-nav{
   position:fixed;
   bottom:0;
   left:0;
   right:0;
-  background:#101a2a;
+  background:rgba(12,25,41,.98);
   border-top:1px solid var(--border);
   display:flex;
   justify-content:space-around;
   padding:9px 2px calc(9px + env(safe-area-inset-bottom));
-  z-index:20;
+  z-index:50;
+  backdrop-filter:blur(12px);
 }
+
 .bottom-nav button{
   background:none;
   border:0;
@@ -229,28 +368,57 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary)}
   flex-direction:column;
   gap:4px;
   align-items:center;
+  min-width:55px;
 }
-.bottom-nav button span{font-size:19px}
+
+.bottom-nav button span{font-size:20px}
 .bottom-nav button.active{color:var(--primary)}
+
 .account-line{
   display:flex;
   justify-content:space-between;
   gap:10px;
-  padding:11px 0;
+  padding:12px 0;
   border-bottom:1px solid var(--border);
   font-size:13px;
+  overflow-wrap:anywhere;
 }
+
 .account-line:last-child{border:0}
+
 .empty{
   text-align:center;
-  padding:25px 10px;
+  padding:28px 13px;
   color:var(--muted);
   font-size:13px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:13px;
+  margin-bottom:13px;
 }
-hr{border:0;border-top:1px solid var(--border);margin:15px 0}
-a{color:var(--primary)}
+
+.loading{
+  text-align:center;
+  padding:28px 10px;
+  color:var(--primary);
+  font-size:13px;
+}
+
+hr{
+  border:0;
+  border-top:1px solid var(--border);
+  margin:14px 0;
+}
+
 @media(min-width:600px){
-  body{background:#080e19}
+  .container{padding:20px}
+  .media-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+  .hero{padding:30px}
+  .hero h2{font-size:30px}
+}
+
+@media(min-width:850px){
+  .media-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 </style>
 </head>
@@ -334,7 +502,8 @@ a{color:var(--primary)}
   </div>
 
   <div class="panel">
-    <h2>Discover</h2>
+    <h2>Discover Entertainment</h2>
+    <p class="muted">Explore movies and music updated automatically.</p>
     <div class="btn-row">
       <button class="btn" onclick="goPage('moviesPage')">🎬 Movies</button>
       <button class="btn secondary" onclick="goPage('musicPage')">🎵 Music</button>
@@ -348,64 +517,104 @@ a{color:var(--primary)}
   </div>
 
   <div class="panel">
+    <h2>Submit Your Content</h2>
+    <p class="muted">Submit movies or music you own or have permission to share.</p>
+    <button class="btn secondary" style="margin-top:12px" onclick="goPage('submitPage')">Submit Content</button>
+  </div>
+
+  <div class="panel">
     <h2>Promote your content</h2>
     <p class="muted">Choose an advertising package to submit a promotion request.</p>
     <button class="btn yellow" style="margin-top:12px" onclick="goPage('advertPage')">View Advertisement Packages</button>
+  </div>
+
+  <div class="panel">
+    <h2>Payment Centre</h2>
+    <p class="muted">Make payments and submit your payment proof.</p>
+    <button class="btn secondary" style="margin-top:12px" onclick="goPage('paymentPage')">Open Payment Centre</button>
   </div>
 </section>
 
 <section id="moviesPage" class="page hidden">
   <div class="panel">
     <h2>🎬 Discover Movies</h2>
-    <p class="muted">Search movie listings and view available official listings.</p>
+    <p class="muted">Browse movie listings or search for a specific title.</p>
+
     <div class="field" style="margin-top:12px">
       <input id="movieSearch" placeholder="Search movies...">
     </div>
+
     <button class="btn" onclick="searchMovies()">Search Movies</button>
+
     <div class="tabs" style="margin-top:13px">
       <button onclick="movieCategory('Action')">Action</button>
       <button onclick="movieCategory('Comedy')">Comedy</button>
       <button onclick="movieCategory('Drama')">Drama</button>
       <button onclick="movieCategory('Nollywood')">Nollywood</button>
     </div>
+
+    <button class="btn secondary small" onclick="automaticMovies()">↻ Refresh Movies</button>
   </div>
-  <div id="movieResults"></div>
+
+  <div class="section-heading">
+    <h2>Popular Movies</h2>
+  </div>
+
+  <div id="movieResults">
+    <div class="loading">Loading movies...</div>
+  </div>
 </section>
 
 <section id="musicPage" class="page hidden">
   <div class="panel">
     <h2>🎵 Discover Music</h2>
     <p class="muted">Find music, listen to available previews and visit official listings.</p>
+
     <div class="field" style="margin-top:12px">
       <input id="musicSearch" placeholder="Search songs or artists...">
     </div>
+
     <button class="btn" onclick="searchMusic()">Search Music</button>
+
     <div class="tabs" style="margin-top:13px">
       <button onclick="musicCategory('Afrobeats')">Afrobeats</button>
       <button onclick="musicCategory('Nigerian music')">Nigerian</button>
       <button onclick="musicCategory('Gospel')">Gospel</button>
       <button onclick="musicCategory('Hip Hop')">Hip Hop</button>
     </div>
+
+    <button class="btn secondary small" onclick="automaticMusic()">↻ Refresh Music</button>
   </div>
-  <div id="musicResults"></div>
+
+  <div class="section-heading">
+    <h2>Popular Music</h2>
+  </div>
+
+  <div id="musicResults">
+    <div class="loading">Loading music...</div>
+  </div>
 </section>
 
 <section id="communityPage" class="page hidden">
   <div class="panel">
     <h2>🌍 StoryVerse Community</h2>
     <p class="muted">Share your updates with the community.</p>
+
     <form id="postForm" style="margin-top:12px">
       <div class="field">
         <label>Your message</label>
         <textarea id="postText" maxlength="3000" placeholder="Write something..."></textarea>
       </div>
+
       <div class="field">
         <label>Optional picture or video</label>
         <input id="postFile" type="file" accept="image/*,video/*">
       </div>
+
       <button class="btn">Publish Post</button>
     </form>
   </div>
+
   <div id="communityPosts"></div>
 </section>
 
@@ -422,32 +631,39 @@ a{color:var(--primary)}
           <option value="Music">Music</option>
         </select>
       </div>
+
       <div class="field">
         <label>Title</label>
         <input id="submissionTitle" required maxlength="120">
       </div>
+
       <div class="field">
         <label>Owner / Artist</label>
         <input id="submissionOwner" required maxlength="120">
       </div>
+
       <div class="field">
         <label>Description</label>
         <textarea id="submissionDescription" maxlength="1500"></textarea>
       </div>
+
       <div class="field">
         <label>Content file (maximum 100MB)</label>
         <input id="submissionFile" type="file" required accept="audio/*,video/*">
       </div>
+
       <div class="field">
         <label>Cover image (optional, maximum 10MB)</label>
         <input id="submissionCover" type="file" accept="image/*">
       </div>
+
       <div class="field">
         <label>
-          <input id="ownershipConfirm" type="checkbox" style="width:auto" required>
+          <input id="ownershipConfirm" type="checkbox" required>
           I own this content or have permission to submit it.
         </label>
       </div>
+
       <button class="btn">Submit for Review</button>
     </form>
   </div>
@@ -457,6 +673,7 @@ a{color:var(--primary)}
   <div class="panel">
     <h2>📢 Advertisement Packages</h2>
     <p class="muted">Choose a package and submit your promotion request.</p>
+
     <form id="advertForm" style="margin-top:13px">
       <div class="field">
         <label>Promotion package</label>
@@ -468,18 +685,22 @@ a{color:var(--primary)}
           <option value="15000">30 Days — ₦15,000</option>
         </select>
       </div>
+
       <div class="field">
         <label>Advertisement title</label>
         <input id="advertTitle" required maxlength="120">
       </div>
+
       <div class="field">
         <label>Advertisement description</label>
         <textarea id="advertDescription" required maxlength="1500"></textarea>
       </div>
+
       <div class="field">
         <label>Website or contact link (optional)</label>
         <input id="advertLink" type="url" placeholder="https://">
       </div>
+
       <button class="btn">Submit Promotion Request</button>
     </form>
   </div>
@@ -514,35 +735,58 @@ a{color:var(--primary)}
           <option>Premium Membership</option>
         </select>
       </div>
+
       <div class="field">
         <label>Amount (₦)</label>
         <input id="paymentAmount" type="number" min="1" required placeholder="Enter amount">
       </div>
+
       <div class="field">
         <label>Transaction reference</label>
         <input id="transactionRef" required maxlength="120">
       </div>
+
       <div class="field">
         <label>Payment screenshot (maximum 10MB)</label>
         <input id="paymentScreenshot" type="file" accept="image/*" required>
       </div>
+
       <button class="btn">Submit Payment Proof</button>
     </form>
   </div>
 
   <div class="panel">
     <h2>Payment History</h2>
-    <div id="paymentHistory"><div class="empty">Your payment history will appear here.</div></div>
+    <div id="paymentHistory">
+      <div class="empty">Your payment history will appear here.</div>
+    </div>
   </div>
 </section>
 
 <section id="accountPage" class="page hidden">
   <div class="panel">
     <h2>👤 My Account</h2>
-    <div class="account-line"><span>Name</span><strong id="accountName">-</strong></div>
-    <div class="account-line"><span>Email</span><strong id="accountEmail">-</strong></div>
-    <div class="account-line"><span>Account status</span><strong>Active</strong></div>
-    <div class="account-line"><span>Membership</span><strong>Free</strong></div>
+
+    <div class="account-line">
+      <span>Name</span>
+      <strong id="accountName">-</strong>
+    </div>
+
+    <div class="account-line">
+      <span>Email</span>
+      <strong id="accountEmail">-</strong>
+    </div>
+
+    <div class="account-line">
+      <span>Account status</span>
+      <strong>Active</strong>
+    </div>
+
+    <div class="account-line">
+      <span>Membership</span>
+      <strong>Free</strong>
+    </div>
+
     <button class="btn danger" style="margin-top:17px" onclick="logoutUser()">Logout</button>
   </div>
 </section>
@@ -551,11 +795,21 @@ a{color:var(--primary)}
 </main>
 
 <nav class="bottom-nav hidden" id="bottomNav">
-  <button class="active" onclick="goPage('homePage',this)"><span>🏠</span>Home</button>
-  <button onclick="goPage('moviesPage',this)"><span>🎬</span>Movies</button>
-  <button onclick="goPage('musicPage',this)"><span>🎵</span>Music</button>
-  <button onclick="goPage('communityPage',this)"><span>🌍</span>Community</button>
-  <button onclick="goPage('accountPage',this)"><span>👤</span>Account</button>
+  <button class="active" onclick="goPage('homePage',this)">
+    <span>🏠</span>Home
+  </button>
+  <button onclick="goPage('moviesPage',this)">
+    <span>🎬</span>Movies
+  </button>
+  <button onclick="goPage('musicPage',this)">
+    <span>🎵</span>Music
+  </button>
+  <button onclick="goPage('communityPage',this)">
+    <span>🌍</span>Community
+  </button>
+  <button onclick="goPage('accountPage',this)">
+    <span>👤</span>Account
+  </button>
 </nav>
 
 <script type="module">
@@ -593,7 +847,7 @@ import {
   getDownloadURL
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
 
-/* FIREBASE CONFIGURATION */
+/* FIREBASE CONFIGURATION - PRESERVED */
 
 const firebaseConfig = {
   apiKey: "AIzaSyCDvThkZnCJdZCFwLGi2t86S7L-61Wo0fU",
@@ -614,11 +868,20 @@ const storage = getStorage(app);
 let currentUser = null;
 let currentProfile = null;
 
+let moviesLoaded = false;
+let musicLoaded = false;
+let moviesLoading = false;
+let musicLoading = false;
+
 const $ = id => document.getElementById(id);
 
 function esc(value){
   return String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
   })[c]);
 }
 
@@ -636,65 +899,108 @@ function authMessage(message){
 }
 
 function requireLogin(){
-  if(!currentUser) throw new Error("Please login first.");
+  if(!currentUser)throw new Error("Please login first.");
 }
 
 function safeUrl(value){
   try{
     const u=new URL(value);
     return ["http:","https:"].includes(u.protocol)?u.href:"#";
-  }catch{return "#";}
+  }catch{
+    return "#";
+  }
 }
 
 function fileLimit(file,maxMB,types){
-  if(!file) throw new Error("Please select a file.");
-  if(file.size>maxMB*1024*1024) throw new Error("File must not exceed "+maxMB+"MB.");
-  if(!types.some(t=>file.type.startsWith(t))) throw new Error("Unsupported file type.");
+  if(!file)throw new Error("Please select a file.");
+
+  if(file.size>maxMB*1024*1024){
+    throw new Error("File must not exceed "+maxMB+"MB.");
+  }
+
+  if(!types.some(t=>file.type.startsWith(t))){
+    throw new Error("Unsupported file type.");
+  }
 }
 
 async function uploadFile(path,file){
   const storageRef=ref(storage,path);
-  await uploadBytes(storageRef,file,{contentType:file.type});
+
+  await uploadBytes(storageRef,file,{
+    contentType:file.type
+  });
+
   return await getDownloadURL(storageRef);
 }
 
 /* AUTH SCREEN */
 
 window.showAuth=function(type){
+
   $("loginForm").classList.toggle("hidden",type!=="login");
   $("registerForm").classList.toggle("hidden",type!=="register");
+
   $("loginTab").classList.toggle("active",type==="login");
   $("registerTab").classList.toggle("active",type==="register");
+
   authMessage("");
 };
 
 /* PAGE NAVIGATION */
 
 window.goPage=function(id,button){
-  document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
+
+  document.querySelectorAll(".page").forEach(p=>{
+    p.classList.add("hidden");
+  });
+
   $(id).classList.remove("hidden");
 
-  document.querySelectorAll(".bottom-nav button").forEach(b=>b.classList.remove("active"));
+  document.querySelectorAll(".bottom-nav button").forEach(b=>{
+    b.classList.remove("active");
+  });
 
-  if(button)button.classList.add("active");
-  else{
-    const map={homePage:0,moviesPage:1,musicPage:2,communityPage:3,accountPage:4};
+  if(button){
+    button.classList.add("active");
+  }else{
+
+    const map={
+      homePage:0,
+      moviesPage:1,
+      musicPage:2,
+      communityPage:3,
+      accountPage:4
+    };
+
     const buttons=document.querySelectorAll(".bottom-nav button");
-    if(map[id]!==undefined)buttons[map[id]].classList.add("active");
+
+    if(map[id]!==undefined){
+      buttons[map[id]].classList.add("active");
+    }
+
   }
 
   if(id==="communityPage")loadPosts();
+
   if(id==="paymentPage")loadPaymentHistory();
+
+  if(id==="moviesPage"&&!moviesLoaded)automaticMovies();
+
+  if(id==="musicPage"&&!musicLoaded)automaticMusic();
+
+  window.scrollTo({top:0,behavior:"smooth"});
 };
 
 /* USER REGISTRATION */
 
 $("registerForm").addEventListener("submit",async e=>{
+
   e.preventDefault();
 
   const button=$("registerForm").querySelector("button[type='submit']");
 
   try{
+
     button.disabled=true;
     button.textContent="Creating account...";
 
@@ -703,9 +1009,17 @@ $("registerForm").addEventListener("submit",async e=>{
     const password=$("registerPassword").value;
 
     if(name.length<2)throw new Error("Please enter your full name.");
-    if(password.length<6)throw new Error("Password must contain at least 6 characters.");
 
-    const credential=await createUserWithEmailAndPassword(auth,email,password);
+    if(password.length<6){
+      throw new Error("Password must contain at least 6 characters.");
+    }
+
+    const credential=await createUserWithEmailAndPassword(
+      auth,
+      email,
+      password
+    );
+
     const user=credential.user;
 
     await updateProfile(user,{displayName:name});
@@ -762,19 +1076,24 @@ $("registerForm").addEventListener("submit",async e=>{
     authMessage(message);
 
   }finally{
+
     button.disabled=false;
     button.textContent="Create Account";
+
   }
+
 });
 
 /* USER LOGIN */
 
 $("loginForm").addEventListener("submit",async e=>{
+
   e.preventDefault();
 
   const button=$("loginForm").querySelector("button[type='submit']");
 
   try{
+
     button.disabled=true;
     button.textContent="Logging in...";
 
@@ -793,9 +1112,11 @@ $("loginForm").addEventListener("submit",async e=>{
 
     let message="Login failed. Please try again.";
 
-    if(error.code==="auth/invalid-credential"||
-       error.code==="auth/wrong-password"||
-       error.code==="auth/user-not-found"){
+    if(
+      error.code==="auth/invalid-credential"||
+      error.code==="auth/wrong-password"||
+      error.code==="auth/user-not-found"
+    ){
       message="Incorrect email or password.";
     }
 
@@ -814,20 +1135,29 @@ $("loginForm").addEventListener("submit",async e=>{
     authMessage(message);
 
   }finally{
+
     button.disabled=false;
     button.textContent="Login";
+
   }
+
 });
 
 /* LOGOUT */
 
 window.logoutUser=async function(){
+
   try{
+
     await signOut(auth);
     showMessage("You have logged out.");
+
   }catch(e){
+
     showMessage(e.message,true);
+
   }
+
 };
 
 /* AUTHENTICATION STATE */
@@ -848,7 +1178,9 @@ onAuthStateChanged(auth,async user=>{
       const profileSnap=await getDoc(profileRef);
 
       if(profileSnap.exists()){
+
         currentProfile=profileSnap.data();
+
       }else{
 
         currentProfile={
@@ -889,9 +1221,17 @@ onAuthStateChanged(auth,async user=>{
     loadPosts();
     loadPaymentHistory();
 
+    // AUTOMATIC MOVIES AND MUSIC
+
+    automaticMovies();
+    automaticMusic();
+
   }else{
 
     currentProfile=null;
+
+    moviesLoaded=false;
+    musicLoaded=false;
 
     $("authSection").classList.remove("hidden");
     $("appSection").classList.add("hidden");
@@ -899,152 +1239,426 @@ onAuthStateChanged(auth,async user=>{
 
     $("headerUser").textContent="Guest";
 
+    $("movieResults").innerHTML='<div class="loading">Login to discover movies.</div>';
+    $("musicResults").innerHTML='<div class="loading">Login to discover music.</div>';
+
   }
 
 });
 
-/* MOVIE SEARCH */
+/* ENTERTAINMENT SEARCH SERVICE */
 
-async function itunesSearch(term,media){
+async function itunesSearch(term,media,country="ng"){
 
-  const url="https://itunes.apple.com/search?term="+encodeURIComponent(term)+
-    "&media="+media+"&entity="+(media==="movie"?"movie":"song")+
-    "&country=ng&limit=20";
+  const entity=media==="movie"?"movie":"song";
+
+  const url=
+    "https://itunes.apple.com/search?term="+
+    encodeURIComponent(term)+
+    "&media="+media+
+    "&entity="+entity+
+    "&country="+country+
+    "&limit=30";
 
   const response=await fetch(url);
 
-  if(!response.ok)throw new Error("Search service unavailable.");
+  if(!response.ok){
+    throw new Error("Entertainment service temporarily unavailable.");
+  }
 
   return await response.json();
 }
+
+/* AUTOMATIC MOVIES */
+
+window.automaticMovies=async function(){
+
+  if(moviesLoading)return;
+
+  moviesLoading=true;
+
+  const box=$("movieResults");
+
+  box.innerHTML='<div class="loading">🎬 Discovering movies for you...</div>';
+
+  try{
+
+    const searches=[
+      "popular movies",
+      "action movies",
+      "comedy movies",
+      "Nollywood movies"
+    ];
+
+    const all=[];
+    const seen=new Set();
+
+    for(const term of searches){
+
+      try{
+
+        let data=await itunesSearch(term,"movie","ng");
+
+        if(!data.results?.length){
+          data=await itunesSearch(term,"movie","us");
+        }
+
+        for(const item of data.results||[]){
+
+          if(item.trackId&&!seen.has(item.trackId)){
+            seen.add(item.trackId);
+            all.push(item);
+          }
+
+        }
+
+      }catch(error){
+
+        console.warn("Movie category unavailable:",term,error);
+
+      }
+
+    }
+
+    if(all.length){
+
+      moviesLoaded=true;
+      renderMovies(all);
+
+    }else{
+
+      moviesLoaded=false;
+
+      box.innerHTML=`
+        <div class="empty">
+          Movies could not be loaded right now.<br><br>
+          Check your internet connection and try again.
+          <br><br>
+          <button class="btn small" onclick="automaticMovies()">Try Again</button>
+        </div>
+      `;
+
+    }
+
+  }catch(error){
+
+    console.error("Automatic movies error:",error);
+
+    moviesLoaded=false;
+
+    box.innerHTML=`
+      <div class="empty">
+        Movie service is temporarily unavailable.
+        <br><br>
+        <button class="btn small" onclick="automaticMovies()">Try Again</button>
+      </div>
+    `;
+
+  }finally{
+
+    moviesLoading=false;
+
+  }
+
+};
+
+/* DISPLAY MOVIES */
 
 function renderMovies(items){
 
   const box=$("movieResults");
 
   if(!items.length){
-    box.innerHTML='<div class="empty">No movies found. Try another search.</div>';
+
+    box.innerHTML='<div class="empty">No movie listings are available right now.</div>';
     return;
+
   }
 
-  box.innerHTML=items.map(item=>`
-    <div class="media-card">
-      <img src="${esc(item.artworkUrl100||"")}" alt="Movie poster" loading="lazy">
-      <div class="media-info">
-        <h3>${esc(item.trackName)}</h3>
-        <p>${esc(item.primaryGenreName||"Movie")}</p>
-        <p>${esc(item.longDescription||item.shortDescription||"View the official listing for details.")}</p>
-        <a href="${esc(safeUrl(item.trackViewUrl))}" target="_blank" rel="noopener">View official listing ↗</a>
-      </div>
+  box.innerHTML=`
+    <div class="media-grid">
+      ${items.map(item=>`
+
+        <div class="media-card">
+
+          <img
+            src="${esc(item.artworkUrl100||"")}"
+            alt="Movie poster"
+            loading="lazy"
+          >
+
+          <div class="media-info">
+
+            <h3>${esc(item.trackName||"Untitled movie")}</h3>
+
+            <p>${esc(item.primaryGenreName||"Movie")}</p>
+
+            <a
+              href="${esc(safeUrl(item.trackViewUrl))}"
+              target="_blank"
+              rel="noopener"
+            >
+              View official listing ↗
+            </a>
+
+          </div>
+
+        </div>
+
+      `).join("")}
     </div>
-  `).join("");
+  `;
+
 }
+
+/* SEARCH MOVIES */
 
 window.searchMovies=async function(){
 
   const term=$("movieSearch").value.trim();
 
   if(!term){
-    showMessage("Enter a movie name.",true);
+    await automaticMovies();
     return;
   }
 
-  $("movieResults").innerHTML='<div class="empty">Searching movies...</div>';
+  const box=$("movieResults");
+
+  box.innerHTML='<div class="loading">Searching movies...</div>';
 
   try{
 
-    let data=await itunesSearch(term,"movie");
+    let data=await itunesSearch(term,"movie","ng");
 
     if(!data.results?.length){
-
-      const response=await fetch(
-        "https://itunes.apple.com/search?term="+
-        encodeURIComponent(term)+
-        "&media=movie&entity=movie&country=us&limit=20"
-      );
-
-      data=await response.json();
-
+      data=await itunesSearch(term,"movie","us");
     }
 
     renderMovies(data.results||[]);
 
-  }catch(e){
+  }catch(error){
 
-    $("movieResults").innerHTML='<div class="empty">Could not load movies. Please try again.</div>';
+    console.error(error);
+
+    box.innerHTML=`
+      <div class="empty">
+        Could not load movie results. Please try again.
+        <br><br>
+        <button class="btn small" onclick="searchMovies()">Retry Search</button>
+      </div>
+    `;
 
   }
+
 };
 
 window.movieCategory=async function(category){
+
   $("movieSearch").value=category;
+
   await searchMovies();
+
 };
 
-/* MUSIC SEARCH */
+/* AUTOMATIC MUSIC */
+
+window.automaticMusic=async function(){
+
+  if(musicLoading)return;
+
+  musicLoading=true;
+
+  const box=$("musicResults");
+
+  box.innerHTML='<div class="loading">🎵 Discovering music for you...</div>';
+
+  try{
+
+    const searches=[
+      "Afrobeats",
+      "Nigerian music",
+      "popular songs",
+      "Gospel music"
+    ];
+
+    const all=[];
+    const seen=new Set();
+
+    for(const term of searches){
+
+      try{
+
+        let data=await itunesSearch(term,"music","ng");
+
+        if(!data.results?.length){
+          data=await itunesSearch(term,"music","us");
+        }
+
+        for(const item of data.results||[]){
+
+          if(item.trackId&&!seen.has(item.trackId)){
+            seen.add(item.trackId);
+            all.push(item);
+          }
+
+        }
+
+      }catch(error){
+
+        console.warn("Music category unavailable:",term,error);
+
+      }
+
+    }
+
+    if(all.length){
+
+      musicLoaded=true;
+      renderMusic(all);
+
+    }else{
+
+      musicLoaded=false;
+
+      box.innerHTML=`
+        <div class="empty">
+          Music could not be loaded right now.<br><br>
+          Check your internet connection and try again.
+          <br><br>
+          <button class="btn small" onclick="automaticMusic()">Try Again</button>
+        </div>
+      `;
+
+    }
+
+  }catch(error){
+
+    console.error("Automatic music error:",error);
+
+    musicLoaded=false;
+
+    box.innerHTML=`
+      <div class="empty">
+        Music service is temporarily unavailable.
+        <br><br>
+        <button class="btn small" onclick="automaticMusic()">Try Again</button>
+      </div>
+    `;
+
+  }finally{
+
+    musicLoading=false;
+
+  }
+
+};
+
+/* DISPLAY MUSIC */
 
 function renderMusic(items){
 
   const box=$("musicResults");
 
   if(!items.length){
-    box.innerHTML='<div class="empty">No music found. Try another search.</div>';
+
+    box.innerHTML='<div class="empty">No music listings are available right now.</div>';
     return;
+
   }
 
-  box.innerHTML=items.map(item=>`
-    <div class="media-card">
-      <img src="${esc(item.artworkUrl100||"")}" alt="Music artwork" loading="lazy">
-      <div class="media-info">
-        <h3>${esc(item.trackName)}</h3>
-        <p>${esc(item.artistName||"Unknown artist")}</p>
-        <p>${esc(item.collectionName||"Music")}</p>
-        ${item.previewUrl?`<audio controls preload="none" src="${esc(safeUrl(item.previewUrl))}"></audio>`:""}
-        <a href="${esc(safeUrl(item.trackViewUrl))}" target="_blank" rel="noopener">View official listing ↗</a>
-      </div>
+  box.innerHTML=`
+    <div class="media-grid">
+      ${items.map(item=>`
+
+        <div class="media-card">
+
+          <img
+            src="${esc(item.artworkUrl100||"")}"
+            alt="Music artwork"
+            loading="lazy"
+          >
+
+          <div class="media-info">
+
+            <h3>${esc(item.trackName||"Untitled song")}</h3>
+
+            <p>${esc(item.artistName||"Unknown artist")}</p>
+
+            <p>${esc(item.collectionName||"Music")}</p>
+
+            ${item.previewUrl?`
+              <audio
+                controls
+                preload="none"
+                src="${esc(safeUrl(item.previewUrl))}"
+              ></audio>
+            `:""}
+
+            <a
+              href="${esc(safeUrl(item.trackViewUrl))}"
+              target="_blank"
+              rel="noopener"
+            >
+              View official listing ↗
+            </a>
+
+          </div>
+
+        </div>
+
+      `).join("")}
     </div>
-  `).join("");
+  `;
+
 }
+
+/* SEARCH MUSIC */
 
 window.searchMusic=async function(){
 
   const term=$("musicSearch").value.trim();
 
   if(!term){
-    showMessage("Enter a song or artist.",true);
+    await automaticMusic();
     return;
   }
 
-  $("musicResults").innerHTML='<div class="empty">Searching music...</div>';
+  const box=$("musicResults");
+
+  box.innerHTML='<div class="loading">Searching music...</div>';
 
   try{
 
-    let data=await itunesSearch(term,"music");
+    let data=await itunesSearch(term,"music","ng");
 
     if(!data.results?.length){
-
-      const response=await fetch(
-        "https://itunes.apple.com/search?term="+
-        encodeURIComponent(term)+
-        "&media=music&entity=song&country=us&limit=20"
-      );
-
-      data=await response.json();
-
+      data=await itunesSearch(term,"music","us");
     }
 
     renderMusic(data.results||[]);
 
-  }catch(e){
+  }catch(error){
 
-    $("musicResults").innerHTML='<div class="empty">Could not load music. Please try again.</div>';
+    console.error(error);
+
+    box.innerHTML=`
+      <div class="empty">
+        Could not load music results. Please try again.
+        <br><br>
+        <button class="btn small" onclick="searchMusic()">Retry Search</button>
+      </div>
+    `;
 
   }
+
 };
 
 window.musicCategory=async function(category){
+
   $("musicSearch").value=category;
+
   await searchMusic();
+
 };
 
 /* COMMUNITY POSTS */
@@ -1052,6 +1666,9 @@ window.musicCategory=async function(category){
 $("postForm").addEventListener("submit",async e=>{
 
   e.preventDefault();
+
+  const button=$("postForm").querySelector("button[type='submit']")||
+    $("postForm").querySelector("button");
 
   try{
 
@@ -1063,6 +1680,9 @@ $("postForm").addEventListener("submit",async e=>{
     if(!message&&!file){
       throw new Error("Write a message or select a picture/video.");
     }
+
+    button.disabled=true;
+    button.textContent="Publishing...";
 
     let fileUrl="",fileType="";
 
@@ -1081,7 +1701,7 @@ $("postForm").addEventListener("submit",async e=>{
 
     await addDoc(collection(db,"posts"),{
       uid:currentUser.uid,
-      author:currentUser.displayName||currentUser.email,
+      author:currentProfile?.name||currentUser.displayName||currentUser.email,
       text:message,
       fileUrl,
       fileType,
@@ -1100,6 +1720,11 @@ $("postForm").addEventListener("submit",async e=>{
 
     showMessage(err.message,true);
 
+  }finally{
+
+    button.disabled=false;
+    button.textContent="Publish Post";
+
   }
 
 });
@@ -1110,7 +1735,7 @@ async function loadPosts(){
 
   const box=$("communityPosts");
 
-  box.innerHTML='<div class="empty">Loading community posts...</div>';
+  box.innerHTML='<div class="loading">Loading community posts...</div>';
 
   try{
 
@@ -1124,7 +1749,6 @@ async function loadPosts(){
     if(snap.empty){
 
       box.innerHTML='<div class="empty">No community posts yet. Be the first to post!</div>';
-
       return;
 
     }
@@ -1136,27 +1760,59 @@ async function loadPosts(){
       let media="";
 
       if(p.fileUrl&&p.fileType==="image"){
-        media=`<img src="${esc(p.fileUrl)}" alt="Community post image" loading="lazy">`;
+
+        media=`
+          <img
+            src="${esc(p.fileUrl)}"
+            alt="Community post image"
+            loading="lazy"
+          >
+        `;
+
       }
 
       if(p.fileUrl&&p.fileType==="video"){
-        media=`<video src="${esc(p.fileUrl)}" controls playsinline preload="metadata"></video>`;
+
+        media=`
+          <video
+            src="${esc(p.fileUrl)}"
+            controls
+            playsinline
+            preload="metadata"
+          ></video>
+        `;
+
       }
 
-      const date=p.createdAt?.toDate?p.createdAt.toDate().toLocaleString():"Recently";
+      const date=p.createdAt?.toDate
+        ?p.createdAt.toDate().toLocaleString()
+        :"Recently";
 
       return `
         <div class="post">
-          <div class="post-meta">${esc(p.author||"StoryVerse user")} · ${esc(date)}</div>
+
+          <div class="post-meta">
+            ${esc(p.author||"StoryVerse user")} · ${esc(date)}
+          </div>
+
           <p>${esc(p.text||"").replace(/\n/g,"<br>")}</p>
+
           ${media}
-        </div>`;
+
+        </div>
+      `;
 
     }).join("");
 
   }catch(e){
 
-    box.innerHTML='<div class="empty">Could not load posts: '+esc(e.message)+'</div>';
+    console.error("Community error:",e);
+
+    box.innerHTML=`
+      <div class="empty">
+        Could not load posts. Please check your Firestore rules and internet connection.
+      </div>
+    `;
 
   }
 
@@ -1167,6 +1823,8 @@ async function loadPosts(){
 $("submissionForm").addEventListener("submit",async e=>{
 
   e.preventDefault();
+
+  const button=$("submissionForm").querySelector("button");
 
   try{
 
@@ -1182,6 +1840,9 @@ $("submissionForm").addEventListener("submit",async e=>{
     if(!$("ownershipConfirm").checked){
       throw new Error("Please confirm that you own the content or have permission.");
     }
+
+    button.disabled=true;
+    button.textContent="Uploading content...";
 
     const id=Date.now()+"_"+Math.random().toString(36).slice(2);
 
@@ -1222,6 +1883,11 @@ $("submissionForm").addEventListener("submit",async e=>{
 
     showMessage(err.message,true);
 
+  }finally{
+
+    button.disabled=false;
+    button.textContent="Submit for Review";
+
   }
 
 });
@@ -1231,6 +1897,8 @@ $("submissionForm").addEventListener("submit",async e=>{
 $("advertForm").addEventListener("submit",async e=>{
 
   e.preventDefault();
+
+  const button=$("advertForm").querySelector("button");
 
   try{
 
@@ -1242,6 +1910,9 @@ $("advertForm").addEventListener("submit",async e=>{
     if(link&&safeUrl(link)==="#"){
       throw new Error("Enter a valid website link.");
     }
+
+    button.disabled=true;
+    button.textContent="Submitting request...";
 
     await addDoc(collection(db,"advertisements"),{
       uid:currentUser.uid,
@@ -1267,6 +1938,11 @@ $("advertForm").addEventListener("submit",async e=>{
   }catch(err){
 
     showMessage(err.message,true);
+
+  }finally{
+
+    button.disabled=false;
+    button.textContent="Submit Promotion Request";
 
   }
 
@@ -1296,6 +1972,8 @@ $("paymentForm").addEventListener("submit",async e=>{
 
   e.preventDefault();
 
+  const button=$("paymentForm").querySelector("button");
+
   try{
 
     requireLogin();
@@ -1309,7 +1987,12 @@ $("paymentForm").addEventListener("submit",async e=>{
 
     fileLimit(file,10,["image/"]);
 
-    const path="payment-proofs/"+currentUser.uid+"/"+Date.now()+"_"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+    button.disabled=true;
+    button.textContent="Uploading payment proof...";
+
+    const path=
+      "payment-proofs/"+currentUser.uid+"/"+Date.now()+"_"+
+      file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
 
     const proofUrl=await uploadFile(path,file);
 
@@ -1334,6 +2017,11 @@ $("paymentForm").addEventListener("submit",async e=>{
 
     showMessage(err.message,true);
 
+  }finally{
+
+    button.disabled=false;
+    button.textContent="Submit Payment Proof";
+
   }
 
 });
@@ -1346,7 +2034,7 @@ async function loadPaymentHistory(){
 
   const box=$("paymentHistory");
 
-  box.innerHTML='<div class="empty">Loading payment history...</div>';
+  box.innerHTML='<div class="loading">Loading payment history...</div>';
 
   try{
 
@@ -1359,12 +2047,14 @@ async function loadPaymentHistory(){
     if(snap.empty){
 
       box.innerHTML='<div class="empty">You have not submitted any payment proof yet.</div>';
-
       return;
 
     }
 
-    const items=snap.docs.map(d=>({id:d.id,...d.data()}));
+    const items=snap.docs.map(d=>({
+      id:d.id,
+      ...d.data()
+    }));
 
     items.sort((a,b)=>{
 
@@ -1377,32 +2067,57 @@ async function loadPaymentHistory(){
 
     box.innerHTML=items.map(p=>{
 
-      const date=p.createdAt?.toDate?p.createdAt.toDate().toLocaleString():"Recently";
+      const date=p.createdAt?.toDate
+        ?p.createdAt.toDate().toLocaleString()
+        :"Recently";
 
       return `
         <div class="post">
+
           <h3>${esc(p.purpose||"Payment")}</h3>
-          <p>Amount: <strong>₦${Number(p.amount||0).toLocaleString("en-NG")}</strong></p>
-          <p class="muted">Reference: ${esc(p.transactionRef||"-")}</p>
-          <p class="muted">Date: ${esc(date)}</p>
+
+          <p>
+            Amount:
+            <strong>₦${Number(p.amount||0).toLocaleString("en-NG")}</strong>
+          </p>
+
+          <p class="muted">
+            Reference: ${esc(p.transactionRef||"-")}
+          </p>
+
+          <p class="muted">
+            Date: ${esc(date)}
+          </p>
+
           <span class="badge">${esc(p.status||"pending")}</span>
-          ${p.proofUrl?`<p><a href="${esc(p.proofUrl)}" target="_blank" rel="noopener">View submitted proof</a></p>`:""}
-        </div>`;
+
+          ${p.proofUrl?`
+            <p>
+              <a href="${esc(p.proofUrl)}" target="_blank" rel="noopener">
+                View submitted proof
+              </a>
+            </p>
+          `:""}
+
+        </div>
+      `;
 
     }).join("");
 
   }catch(e){
 
-    box.innerHTML='<div class="empty">Could not load payment history: '+esc(e.message)+'</div>';
+    console.error("Payment history error:",e);
+
+    box.innerHTML='<div class="empty">Could not load payment history. Please try again.</div>';
 
   }
 
 }
 
-/* START PAGE */
+/* INITIAL ENTERTAINMENT DISPLAY */
 
-$("movieResults").innerHTML='<div class="empty">Search for a movie to get started.</div>';
-$("musicResults").innerHTML='<div class="empty">Search for music to get started.</div>';
+$("movieResults").innerHTML='<div class="loading">Movies will load automatically after login.</div>';
+$("musicResults").innerHTML='<div class="loading">Music will load automatically after login.</div>';
 
 </script>
 
